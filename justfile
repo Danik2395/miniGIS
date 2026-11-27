@@ -10,17 +10,19 @@ list: default
 clean:
     @rm -rf {{BUILD_DIR}} .cache Testing
 
-_debug preset:
+_debug preset target="all":
     @mkdir -p {{BUILD_DIR}}/{{preset}}
     @cmake --preset {{preset}}
-    @cmake --build --preset {{preset}}
+    @cmake --build --preset {{preset}} --target {{target}}
     @ln -srf {{BUILD_DIR}}/{{preset}}/compile_commands.json {{BUILD_DIR}} || true
 
 debug:     (_debug "debug")
 
 debug-san: (_debug "debug-san")
 
-_test test_command: debug
+gui: (_debug "debug" "miniGIS")
+
+_test test_command: (_debug "debug" "miniGIS_tests")
     @ctest --test-dir {{TEST_DIR}} --output-on-failure {{test_command}}
 
 test-all:
