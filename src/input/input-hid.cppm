@@ -28,9 +28,10 @@ void update_viewport(geng::Doc& doc, double vh, double vw)
 void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons)
 {
     auto& mouse = doc.reg().ctx().get<geng::Mouse>();
+    const auto& viewport = doc.reg().ctx().get<geng::Viewport>();
 
     mouse.last_pos = mouse.pos;
-    mouse.pos = pos;
+    mouse.pos = {pos.x, viewport.height - pos.y}; // from client coordinates to screen normalized
     mouse.buttons = buttons;
 
     geng::camera::update_camera_on_mouse_move(doc);
