@@ -2,9 +2,9 @@ module;
 #include <entt/entt.hpp>
 export module gengine.input:hid;
 import gengine.types.input;
+import gengine.types.camera;
 import gengine.types.primitives;
 import gengine.doc;
-import gengine.camera;
 
 export namespace geng::input
 {
@@ -25,6 +25,25 @@ void update_viewport(geng::Doc& doc, double vh, double vw)
     viewport.width  = vw;
 }
 
+void update_camera_on_mouse_move(geng::Doc& doc)
+{
+    auto& mouse = doc.reg().ctx().get<geng::Mouse>();
+
+    // п.77
+    // if (config.mouse_middle_button_pan)
+    // {
+    // if (config.pan_button)
+    if (mouse.buttons.b1_pressed)
+    {
+        auto& camera = doc.reg().ctx().get<geng::Camera>();
+
+        const geng::Vec2 vec_mouse_move = {mouse.last_pos, mouse.pos};
+
+        camera.vec_offset -= vec_mouse_move;
+    }
+    // }
+}
+
 void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons)
 {
     auto& mouse = doc.reg().ctx().get<geng::Mouse>();
@@ -34,6 +53,6 @@ void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons)
     mouse.pos = {pos.x, viewport.height - pos.y}; // from client coordinates to screen normalized
     mouse.buttons = buttons;
 
-    geng::camera::update_camera_on_mouse_move(doc);
+    geng::input::update_camera_on_mouse_move(doc);
 }
 } // namespace geng::input
