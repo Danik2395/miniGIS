@@ -27,7 +27,7 @@ void compare_segment_intersection(const SegmentIntersectionArrange& c)
     EXPECT_EQ(result_intersect, std::get<IntersectionType>(c.expected_intersect));
     EXPECT_EQ(result_is_intersecting, expected_is_intersecting);
 };
-} // namespace test::intersectionsegments
+} // namespace test::segmentintersection
 
 TEST(math_Intersection, SegmentWithSegmentOnePointIntersection)
 {
