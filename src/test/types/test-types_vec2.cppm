@@ -1,4 +1,6 @@
 module;
+#include <numbers>
+#include <cmath>
 #include <gtest/gtest.h>
 export module geotest:types_vec2;
 import gengine.types;
@@ -105,4 +107,27 @@ TEST(types_Vec2, Projection)
     const double projection = vec_projecting.projection(vec_projected);
 
     EXPECT_DOUBLE_EQ(projection, expected_projection);
+}
+
+TEST(types_Vec2, Rotate)
+{
+    const geng::Vec2 v(3.0, 1.0);
+    const geng::Vec2 expected_vec_rotation(std::sqrt(2), 2 * std::sqrt(2));
+    const double radians = 45.0 * std::numbers::pi / 180;
+
+    const geng::Vec2 result_vec_rotation = v.rotate(radians);
+
+    test::vec2::expect_vec_eq(result_vec_rotation, expected_vec_rotation);
+}
+
+TEST(types_Vec2, RotateKeepLengthUnchanged)
+{
+    const geng::Vec2 v(3.0, 1.0);
+    const double radians = 45.0 * std::numbers::pi / 180;
+    const double length_before_rotate = v.length();
+
+    std::ignore = v.rotate(radians);
+    const double length_after_rotate = v.length();
+
+    EXPECT_DOUBLE_EQ(length_before_rotate, length_after_rotate);
 }

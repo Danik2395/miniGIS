@@ -104,8 +104,30 @@ struct Polygon
     }
 };
 
+template<typename Fn>
+concept VecOper = std::invocable<Fn, double, double>;
+
 struct Vec2
 {
+private:
+    auto& apply_operator(this auto& self, Vec2 other_vec, VecOper auto oper)
+    {
+        self.x = oper(self.x, other_vec.x);
+        self.y = oper(self.y, other_vec.y);
+
+        return self;
+    }
+
+    auto& apply_operator(this auto& self, double scalar, VecOper auto oper)
+    {
+        self.x = oper(self.x, scalar);
+        self.y = oper(self.y, scalar);
+
+        return self;
+    }
+
+public:
+
     double x = 0, y = 0;
 
     Vec2() = default;
@@ -132,20 +154,13 @@ struct Vec2
         return x * other_vec.x + y * other_vec.y;
     }
 
-    Vec2 operator*(double scalar) const
-    {
-        return {x * scalar, y * scalar};
-    }
+    auto& operator+=(this auto& self, Vec2 other_vec) { return self.apply_operator(other_vec, std::plus{}); }
+    auto& operator-=(this auto& self, Vec2 other_vec) { return self.apply_operator(other_vec, std::minus{}); }
+    auto& operator*=(this auto& self, double scalar)  { return self.apply_operator(scalar, std::multiplies{}); }
 
-    Vec2 operator+(Vec2 other_vec) const
-    {
-        return {x + other_vec.x, y + other_vec.y};
-    }
-
-    Vec2 operator-(Vec2 other_vec) const
-    {
-        return {x - other_vec.x, y - other_vec.y};
-    }
+    friend auto operator+(Vec2 self, Vec2 other_vec) { return self += other_vec; }
+    friend auto operator-(Vec2 self, Vec2 other_vec) { return self -= other_vec; }
+    friend auto operator*(Vec2 self, double scalar)  { return self *= scalar; }
 
     [[nodiscard]]
     double length() const
@@ -157,6 +172,11 @@ struct Vec2
     double projection(Vec2 vec_projected) const
     {
         return (*this * vec_projected) / length();
+    }
+
+    Vec2 rotate(double radians) const
+    {
+        return {x * std::cos(radians) - y * std::sin(radians), x * std::sin(radians) + y * std::cos(radians)};
     }
 };
 
