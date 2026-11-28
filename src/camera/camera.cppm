@@ -78,7 +78,7 @@ geng::Matrix3 create_pan_matrix(const geng::Camera& camera)
     };
 }
 
-geng::Matrix3 create_translation_matrix(const geng::Camera& camera, const geng::Viewport viewport)
+geng::Matrix3 create_camera_matrix(const geng::Camera& camera, const geng::Viewport viewport)
 {
     const auto pan_mtx = geng::camera::create_pan_matrix(camera);
     const auto zoom_mtx = geng::camera::create_zoom_matrix(camera);
@@ -93,7 +93,7 @@ geng::Matrix3 get_transform_matrix(const geng::Doc& doc)
     const auto& camera   = doc.reg().ctx().get<geng::Camera>();
     const auto& viewport = doc.reg().ctx().get<geng::Viewport>();
 
-    const auto translation_matrix = geng::camera::create_translation_matrix(camera, viewport);
+    const auto translation_matrix = geng::camera::create_camera_matrix(camera, viewport);
     const auto viewport_matrix = geng::camera::create_viewport_coordinates_normalization_matrix(viewport);
 
     return viewport_matrix * translation_matrix;
