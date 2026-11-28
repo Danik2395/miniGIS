@@ -1,4 +1,5 @@
 module;
+#include <cmath>
 #include <entt/entt.hpp>
 export module gengine.camera;
 import gengine.types.primitives;
@@ -33,8 +34,9 @@ void update_camera_on_mouse_move(geng::Doc& doc)
     {
         auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-        camera.x_offset -= mouse.pos.x - mouse.last_pos.x;
-        camera.y_offset += mouse.pos.y - mouse.last_pos.y;
+        const geng::Vec2 vec_mouse_move = {mouse.last_pos, mouse.pos};
+
+        camera.vec_offset -= vec_mouse_move;
     }
     // }
 }
@@ -58,6 +60,26 @@ geng::Matrix3 create_viewport_coordinates_normalization_matrix(const geng::Viewp
     };
 }
 
+geng::Matrix3 create_center_matrix(const geng::Viewport& viewport)
+{
+    return {
+        1.0, 0.0, viewport.width / 2,
+        0.0, 1.0, viewport.height / 2,
+        0.0, 0.0, 1.0,
+    };
+}
+
+geng::Matrix3 create_rotate_matrix(const geng::Camera& camera)
+{
+    const auto a = camera.angle;
+
+    return {
+         std::cos(a), -std::sin(a), 0,
+         std::sin(a),  std::cos(a), 0,
+                   0,            0, 1,
+    };
+}
+
 geng::Matrix3 create_zoom_matrix(const geng::Camera& camera)
 {
     const auto s = camera.scale;
@@ -71,18 +93,20 @@ geng::Matrix3 create_zoom_matrix(const geng::Camera& camera)
 geng::Matrix3 create_pan_matrix(const geng::Camera& camera)
 {
     return {
-        1, 0, -camera.x_offset,
-        0, 1, -camera.y_offset,
+        1, 0, -camera.vec_offset.x,
+        0, 1, -camera.vec_offset.y,
         0, 0, 1,
     };
 }
 
-geng::Matrix3 create_translation_matrix(const geng::Camera& camera)
+geng::Matrix3 create_translation_matrix(const geng::Camera& camera, const geng::Viewport viewport)
 {
     const auto pan_mtx = geng::camera::create_pan_matrix(camera);
     const auto zoom_mtx = geng::camera::create_zoom_matrix(camera);
+    const auto rotate_mtx = geng::camera::create_rotate_matrix(camera);
+    const auto center_mtx = geng::camera::create_center_matrix(viewport);
 
-    return pan_mtx * zoom_mtx;
+    return pan_mtx * zoom_mtx * rotate_mtx * center_mtx;
 }
 
 geng::Matrix3 get_transform_matrix(const geng::Doc& doc)
@@ -90,7 +114,7 @@ geng::Matrix3 get_transform_matrix(const geng::Doc& doc)
     const auto& camera   = doc.reg().ctx().get<geng::Camera>();
     const auto& viewport = doc.reg().ctx().get<geng::Viewport>();
 
-    const auto translation_matrix = geng::camera::create_translation_matrix(camera);
+    const auto translation_matrix = geng::camera::create_translation_matrix(camera, viewport);
     const auto viewport_matrix = geng::camera::create_viewport_coordinates_normalization_matrix(viewport);
 
     return viewport_matrix * translation_matrix;

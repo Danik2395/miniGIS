@@ -12,9 +12,10 @@ namespace geng
 {
 struct Camera
 {
-    double x_offset = 0;
-    double y_offset = 0;
+    geng::Vec2 vec_offset;
 
     double scale = 1;
+
+    double angle = 0;
 };
 } // namespace geng
