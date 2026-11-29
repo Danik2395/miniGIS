@@ -1,5 +1,4 @@
 module;
-#include <numbers>
 #include <cmath>
 #include <gtest/gtest.h>
 export module geotest:types_vec2;
@@ -127,8 +126,8 @@ TEST(types_Vec2, RotateKeepLengthUnchanged)
     const double radians = geng::math::deg_to_rad(90.0);
     const double length_before_rotate = v.length();
 
-    std::ignore = v.rotate(radians);
-    const double length_after_rotate = v.length();
+    const geng::Vec2 v_rotated = v.rotate(radians);
+    const double length_after_rotate = v_rotated.length();
 
     EXPECT_DOUBLE_EQ(length_before_rotate, length_after_rotate);
 }
