@@ -4,6 +4,7 @@ module;
 #include <gtest/gtest.h>
 export module geotest:types_vec2;
 import gengine.types;
+import gengine.math.angles;
 
 namespace test::vec2
 {
@@ -113,7 +114,7 @@ TEST(types_Vec2, Rotate)
 {
     const geng::Vec2 v(3.0, 1.0);
     const geng::Vec2 expected_vec_rotation(std::sqrt(2), 2 * std::sqrt(2));
-    const double radians = 45.0 * std::numbers::pi / 180;
+    const double radians = geng::math::deg_to_rad(45.0);
 
     const geng::Vec2 result_vec_rotation = v.rotate(radians);
 
@@ -123,7 +124,7 @@ TEST(types_Vec2, Rotate)
 TEST(types_Vec2, RotateKeepLengthUnchanged)
 {
     const geng::Vec2 v(3.0, 1.0);
-    const double radians = 45.0 * std::numbers::pi / 180;
+    const double radians = geng::math::deg_to_rad(90.0);
     const double length_before_rotate = v.length();
 
     std::ignore = v.rotate(radians);
