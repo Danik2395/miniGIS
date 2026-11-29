@@ -29,6 +29,7 @@ if(BUILD_TESTS)
         src/test/doc/test-doc.cppm
         src/test/camera/test-camera.cppm
         src/test/visit/test-visit.cppm
+        src/test/input/test-input.cppm
     )
 
     target_precompile_headers(miniGIS_tests PRIVATE
