@@ -6,6 +6,7 @@ module;
 #include <utility>
 #include <variant>
 export module gengine.math;
+export import gengine.math.angles;
 import gengine.types;
 import gengine.compare;
 

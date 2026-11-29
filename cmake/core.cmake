@@ -16,6 +16,7 @@ target_sources(miniGIS_core PUBLIC FILE_SET CXX_MODULES FILES
     src/types/types-camera.cppm
     src/types/types-input.cppm
     src/math/math.cppm
+    src/math/math-angles.cppm
     src/compare/compare.cppm
     src/compare/compare-doubles.cppm
     src/compare/compare-primitives.cppm
