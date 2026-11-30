@@ -34,10 +34,10 @@ void pan(geng::Doc& doc, double dx, double dy)
 
 void keep_screen_point_anchored_after_transformation(geng::Camera& camera, geng::Point screen_anchor, double scale_delta, double angle_delta)
 {
-    const geng::Vec2 vec_screen_anchor = screen_anchor.to_Vec2();
-    const geng::Vec2 vec_screen_anchor_in_world = vec_screen_anchor + camera.vec_offset;
+    const auto vec_screen_anchor = screen_anchor.to_Vec2();
+    const auto vec_screen_anchor_in_world = vec_screen_anchor + camera.vec_offset;
 
-    const geng::Vec2 transformed_vec_screen_anchor_in_world = vec_screen_anchor_in_world.rotate(angle_delta) * scale_delta - vec_screen_anchor;
+    const auto transformed_vec_screen_anchor_in_world = vec_screen_anchor_in_world.rotate(angle_delta) * scale_delta - vec_screen_anchor;
 
     camera.vec_offset = transformed_vec_screen_anchor_in_world;
 }
@@ -46,8 +46,8 @@ void apply_anchor_transform(geng::Doc& doc, geng::Point screen_anchor, double sc
 {
     auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-    const double normalized_angle_delta = geng::math::shortest_angle_diff(0.0, angle_delta);
-    const double normalized_new_angle = camera.angle + normalized_angle_delta;
+    const auto normalized_angle_delta = geng::math::shortest_angle_diff(0.0, angle_delta);
+    const auto normalized_new_angle = camera.angle + normalized_angle_delta;
 
     geng::input::keep_screen_point_anchored_after_transformation(camera, screen_anchor, scale_delta, normalized_angle_delta);
 
@@ -70,7 +70,7 @@ void zoom_to(geng::Doc& doc, double factor)
 
     const auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-    const double scale_delta = factor / camera.scale;
+    const auto scale_delta = factor / camera.scale;
 
     geng::input::zoom_by(doc, scale_delta);
 }
@@ -86,7 +86,7 @@ void rotate_to(geng::Doc& doc, double radians)
 {
     const auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-    const double angle_delta = radians - camera.angle;
+    const auto angle_delta = radians - camera.angle;
 
     geng::input::rotate_by(doc, angle_delta);
 }

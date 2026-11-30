@@ -32,7 +32,7 @@ void expect_matrix(const geng::Matrix3& mtx, const geng::Matrix3& other_mtx)
 
 TEST(types_Matrix3, ConstructorFull)
 {
-    const double v = 9.4;
+    const auto v = 9.4;
 
     const auto full_mtx = geng::Matrix3::Full(v);
 
@@ -41,7 +41,7 @@ TEST(types_Matrix3, ConstructorFull)
 
 TEST(types_Matrix3, ConstructorDiagonal)
 {
-    const double v = 9.4;
+    const auto v = 9.4;
 
     const auto diagonal_mtx = geng::Matrix3::Diagonal(v);
 
@@ -54,11 +54,11 @@ TEST(types_Matrix3, ConstructorDiagonal)
 
 TEST(types_Matrix3, ConstructorListFromScalar)
 {
-    const double v0 = 0.0, v1 = 1.4, v2 = 2.3;
-    const double v3 = 3.3, v4 = 4.3, v5 = 5.2;
-    const double v6 = 6.1, v7 = 7.4, v8 = 8.4;
+    const auto v0 = 0.0, v1 = 1.4, v2 = 2.3;
+    const auto v3 = 3.3, v4 = 4.3, v5 = 5.2;
+    const auto v6 = 6.1, v7 = 7.4, v8 = 8.4;
 
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         v0, v1, v2,
         v3, v4, v5,
         v6, v7, v8,
@@ -69,31 +69,31 @@ TEST(types_Matrix3, ConstructorListFromScalar)
 
 TEST(types_Matrix3, ConstructorListFromScalarWrongSizeAssert)
 {
-    const double v = 4.9;
+    const auto v = 4.9;
 
     EXPECT_DEBUG_DEATH(std::ignore = geng::Matrix3{v}, "must be 9 values");
 }
 
 TEST(types_Matrix3, ConstructorArgsFromVec2)
 {
-    const double v0 = 2.2, v1 = 0.4, v2 = 1.2;
-    const double v3 = 3.3, v4 = 6.5, v5 = 3.2;
-    const double v6 = 0.0, v7 = 0.0, v8 = 1.0;
+    const auto v0 = 2.2, v1 = 0.4, v2 = 1.2;
+    const auto v3 = 3.3, v4 = 6.5, v5 = 3.2;
+    const auto v6 = 0.0, v7 = 0.0, v8 = 1.0;
     const geng::Vec2 vec1(v0, v3), vec2(v1, v4), vec3(v2, v5);
 
-    const geng::Matrix3 mtx(vec1, vec2, vec3);
+    const auto mtx = geng::Matrix3{vec1, vec2, vec3};
 
     test::matrix3::expect_matrix(mtx, v0, v1, v2, v3, v4, v5, v6, v7, v8);
 }
 
 TEST(types_Matrix3, ConstructorListFromVec2)
 {
-    const double v0 = 4.2, v1 = 1.4, v2 = 0.2;
-    const double v3 = 1.3, v4 = 7.5, v5 = 2.2;
-    const double v6 = 0.0, v7 = 0.0, v8 = 1.0;
+    const auto v0 = 4.2, v1 = 1.4, v2 = 0.2;
+    const auto v3 = 1.3, v4 = 7.5, v5 = 2.2;
+    const auto v6 = 0.0, v7 = 0.0, v8 = 1.0;
     const geng::Vec2 vec1(v0, v3), vec2(v1, v4), vec3(v2, v5);
 
-    const geng::Matrix3 mtx = {vec1, vec2, vec3};
+    const auto mtx = geng::Matrix3{vec1, vec2, vec3};
 
     test::matrix3::expect_matrix(mtx, v0, v1, v2, v3, v4, v5, v6, v7, v8);
 }
@@ -110,10 +110,10 @@ TEST(types_Matrix3, ConstructorListFromVec2WrongSizeAssert)
 
 TEST(types_Matrix3, RandomAccessWithTwoArguments)
 {
-    const double v0 = 2.0, v1 = 3.4, v2 = 3.3;
-    const double v3 = 1.3, v4 = 3.4, v5 = 6.2;
-    const double v6 = 5.1, v7 = 6.4, v8 = 6.6;
-    geng::Matrix3 mtx = {
+    const auto v0 = 2.0, v1 = 3.4, v2 = 3.3;
+    const auto v3 = 1.3, v4 = 3.4, v5 = 6.2;
+    const auto v6 = 5.1, v7 = 6.4, v8 = 6.6;
+    const auto mtx = geng::Matrix3{
         v0, v1, v2,
         v3, v4, v5,
         v6, v7, v8,
@@ -128,38 +128,38 @@ TEST(types_Matrix3, RandomAccessWithTwoArguments)
 
 TEST(types_Matrix3, MultiplyMatrixOnMatrix)
 {
-    const geng::Matrix3 mtx1 = {
+    const auto mtx1 = geng::Matrix3{
         0, 1, 2,
         3, 4, 5,
         6, 7, 8,
     };
-    const geng::Matrix3 mtx2 = {
+    const auto mtx2 = geng::Matrix3{
         8, 7, 6,
         5, 4, 3,
         2, 1, 0,
     };
-    const geng::Matrix3 expected_mtx = {
+    const auto expected_mtx = geng::Matrix3{
          9,  6,  3,
         54, 42, 30,
         99, 78, 57
     };
 
-    const geng::Matrix3 result_mtx = mtx1 * mtx2;
+    const auto result_mtx = mtx1 * mtx2;
 
     test::matrix3::expect_matrix(result_mtx, expected_mtx);
 }
 
 TEST(types_Matrix3, MultiplyVec)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         4, 0, 5,
         0, 4, 3,
         0, 0, 1
     };
-    const geng::Vec2 vec = {5, 8};
-    const geng::Vec2 vec_expected = {20 + 5, 32 + 3};
+    const auto vec = geng::Vec2{5, 8};
+    const auto vec_expected = geng::Vec2{20 + 5, 32 + 3};
 
-    const geng::Vec2 result_vec = mtx * vec;
+    const auto result_vec = mtx * vec;
 
     EXPECT_DOUBLE_EQ(result_vec.x, vec_expected.x);
     EXPECT_DOUBLE_EQ(result_vec.y, vec_expected.y);
@@ -167,34 +167,34 @@ TEST(types_Matrix3, MultiplyVec)
 
 TEST(types_Matrix3, MultiplyPoint)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         4, 0, 5,
         0, 4, 3,
         0, 0, 1
     };
-    const geng::Point point = {5, 8};
-    const geng::Point point_expected = {20 + 5, 32 + 3};
+    const auto point = geng::Point{5, 8};
+    const auto point_expected = geng::Point{20 + 5, 32 + 3};
 
-    const geng::Point result_point = mtx * point;
+    const auto result_point = mtx * point;
 
     EXPECT_EQ(point_expected, result_point);
 }
 
 TEST(types_Matrix3, MultiplyScalar)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         0, 1, 2,
         3, 4, 5,
         6, 7, 8
     };
-    const double scalar = 3;
-    const geng::Matrix3 expected_mtx = {
+    const auto scalar = 3;
+    const auto expected_mtx = geng::Matrix3{
          0,  3,  6,
          9, 12, 15,
         18, 21, 24
     };
 
-    const geng::Matrix3 result_mtx = mtx * scalar;
+    const auto result_mtx = mtx * scalar;
 
     test::matrix3::expect_matrix(result_mtx, expected_mtx);
 }
@@ -205,7 +205,7 @@ TEST(types_Matrix3, Addition)
     const auto mtx2 = geng::Matrix3::Full(1);
     const auto expected_mtx = geng::Matrix3::Full(6);
 
-    const geng::Matrix3 result_mtx = mtx1 + mtx2;
+    const auto result_mtx = mtx1 + mtx2;
 
     test::matrix3::expect_matrix(result_mtx, expected_mtx);
 }
@@ -216,7 +216,7 @@ TEST(types_Matrix3, Substraction)
     const auto mtx2 = geng::Matrix3::Full(1);
     const auto expected_mtx = geng::Matrix3::Full(4);
 
-    const geng::Matrix3 result_mtx = mtx1 - mtx2;
+    const auto result_mtx = mtx1 - mtx2;
 
     test::matrix3::expect_matrix(result_mtx, expected_mtx);
 }
@@ -224,45 +224,45 @@ TEST(types_Matrix3, Substraction)
 
 TEST(types_Matrix3, Determinant)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         1, 1, 2,
         3, 4, 5,
         6, 7, 8
     };
-    const double expected_det = -3;
+    const auto expected_det = -3;
 
-    const double result_det = mtx.det();
+    const auto result_det = mtx.det();
 
     EXPECT_DOUBLE_EQ(result_det, expected_det);
 }
 
 TEST(types_Matrix3, Minor)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         1, 1, 2,
         3, 4, 5,
         6, 7, 8
     };
 
-    const double expected_minor00 = -3.0;
-    const double expected_minor01 = -6.0;
-    const double expected_minor02 = -3.0;
-    const double expected_minor10 = -6.0;
-    const double expected_minor11 = -4.0;
-    const double expected_minor12 = 1.0;
-    const double expected_minor20 = -3.0;
-    const double expected_minor21 = -1.0;
-    const double expected_minor22 = 1.0;
+    const auto expected_minor00 = -3.0;
+    const auto expected_minor01 = -6.0;
+    const auto expected_minor02 = -3.0;
+    const auto expected_minor10 = -6.0;
+    const auto expected_minor11 = -4.0;
+    const auto expected_minor12 = 1.0;
+    const auto expected_minor20 = -3.0;
+    const auto expected_minor21 = -1.0;
+    const auto expected_minor22 = 1.0;
 
-    const double result_minor00 = mtx.minor(0, 0);
-    const double result_minor01 = mtx.minor(0, 1);
-    const double result_minor02 = mtx.minor(0, 2);
-    const double result_minor10 = mtx.minor(1, 0);
-    const double result_minor11 = mtx.minor(1, 1);
-    const double result_minor12 = mtx.minor(1, 2);
-    const double result_minor20 = mtx.minor(2, 0);
-    const double result_minor21 = mtx.minor(2, 1);
-    const double result_minor22 = mtx.minor(2, 2);
+    const auto result_minor00 = mtx.minor(0, 0);
+    const auto result_minor01 = mtx.minor(0, 1);
+    const auto result_minor02 = mtx.minor(0, 2);
+    const auto result_minor10 = mtx.minor(1, 0);
+    const auto result_minor11 = mtx.minor(1, 1);
+    const auto result_minor12 = mtx.minor(1, 2);
+    const auto result_minor20 = mtx.minor(2, 0);
+    const auto result_minor21 = mtx.minor(2, 1);
+    const auto result_minor22 = mtx.minor(2, 2);
 
     EXPECT_DOUBLE_EQ(result_minor00, expected_minor00);
     EXPECT_DOUBLE_EQ(result_minor01, expected_minor01);
@@ -277,18 +277,18 @@ TEST(types_Matrix3, Minor)
 
 TEST(types_Matrix3, Transpose)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         1, 1, 2,
         3, 4, 5,
         6, 7, 8
     };
-    const geng::Matrix3 expected_transposed = {
+    const auto expected_transposed = geng::Matrix3{
         1, 3, 6,
         1, 4, 7,
         2, 5, 8,
     };
 
-    const geng::Matrix3 result_transposed = mtx.transposed();
+    const auto result_transposed = mtx.transposed();
 
     test::matrix3::expect_matrix(result_transposed, expected_transposed);
 }
@@ -296,25 +296,25 @@ TEST(types_Matrix3, Transpose)
 
 TEST(types_Matrix3, Inverse)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         1, 1, 2,
         3, 4, 5,
         6, 7, 8
     };
-    const geng::Matrix3 expected_inverse = {
+    const auto expected_inverse = geng::Matrix3{
          1.0, -2.0,      1.0,
         -2.0,  4.0/3.0, -1.0/3,
          1.0,  1.0/3.0, -1.0/3,
     };
 
-    const geng::Matrix3 result_inverse = mtx.inverse();
+    const auto result_inverse = mtx.inverse();
 
     test::matrix3::expect_matrix(result_inverse, expected_inverse);
 }
 
 TEST(types_Matrix3, InverseZeroDeterminantAssert)
 {
-    const geng::Matrix3 mtx = {
+    const auto mtx = geng::Matrix3{
         1, 1, 2,
         0, 0, 0,
         6, 7, 8

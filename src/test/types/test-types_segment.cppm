@@ -6,12 +6,12 @@ import gengine.types;
 TEST(types_Segment, SegmentsEqualReturnTrue)
 {
     // п.64
-    const geng::Point p0(4.0, 3.0);
-    const geng::Point p1(6.8, 6.8);
-    const geng::Segment seg1(p0, p1);
-    const geng::Segment seg2(p0, p1);
+    const auto p0 = geng::Point{4.0, 3.0};
+    const auto p1 = geng::Point{6.8, 6.8};
+    const auto seg1 = geng::Segment{p0, p1};
+    const auto seg2 = geng::Segment{p0, p1};
 
-    const bool seg_equal = seg1 == seg2;
+    const auto is_seg_equal = seg1 == seg2;
 
-    EXPECT_TRUE(seg_equal);
+    EXPECT_TRUE(is_seg_equal);
 }

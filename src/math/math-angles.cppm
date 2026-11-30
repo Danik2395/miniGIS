@@ -35,7 +35,7 @@ namespace geng::math
 {
 double normalize_angle(double ang)
 {
-    const double plus_minus_2pi_angle =  std::fmod(ang, 2 * std::numbers::pi);
+    const auto plus_minus_2pi_angle =  std::fmod(ang, 2 * std::numbers::pi);
 
     if (plus_minus_2pi_angle < 0.0) return plus_minus_2pi_angle + 2 * std::numbers::pi;
 
@@ -44,7 +44,7 @@ double normalize_angle(double ang)
 
 double shortest_angle_diff(double ang0, double ang1)
 {
-    const double plus_minus_pi_angle = std::remainder(ang1 - ang0, 2 * std::numbers::pi);
+    const auto plus_minus_pi_angle = std::remainder(ang1 - ang0, 2 * std::numbers::pi);
     return plus_minus_pi_angle;
 }
 } // namespace geng::math

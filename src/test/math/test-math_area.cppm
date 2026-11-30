@@ -6,7 +6,7 @@ import gengine.math;
 
 TEST(math_Area, PolygonWktCorrectWithoutInner)
 {
-    const geng::Polygon poly_only_outer = {{
+    const auto poly_only_outer = geng::Polygon{{
         {15, 5},
         {15, 15},
         {5, 15},
@@ -15,16 +15,16 @@ TEST(math_Area, PolygonWktCorrectWithoutInner)
     },
         {}
     };
-    const double expected_area = 100;
+    const auto expected_area = 100.0;
 
-    const double result_area = geng::math::area(poly_only_outer);
+    const auto result_area = geng::math::area(poly_only_outer);
 
     EXPECT_DOUBLE_EQ(result_area, expected_area);
 }
 
 TEST(math_Area, PolygonWktCorrectFullPoly)
 {
-    const geng::Polygon poly_full = {
+    const auto poly_full = geng::Polygon{
         {
             {15, 5},
             {15, 15},
@@ -42,9 +42,9 @@ TEST(math_Area, PolygonWktCorrectFullPoly)
             }
         }
     };
-    const double expected_area = 75;
+    const auto expected_area = 75.0;
 
-    const double result_area = geng::math::area(poly_full);
+    const auto result_area = geng::math::area(poly_full);
 
     EXPECT_DOUBLE_EQ(result_area, expected_area);
 }

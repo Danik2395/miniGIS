@@ -21,7 +21,7 @@ TEST(compare_Quantize, ValidNumbers)
 {
     using test::quantize::QuantizeArrange;
 
-    const std::vector<QuantizeArrange> quantize_table = {
+    const auto quantize_table = std::vector<QuantizeArrange>{
         {
             .name = "Positive",
             .raw_num = 59.123456,
@@ -47,8 +47,8 @@ TEST(compare_Quantize, ValidNumbers)
         },
     };
 
-    test::table::run_test_table(quantize_table, [](const QuantizeArrange& c){
-            const int64_t actual_quantize = geng::quantize(c.raw_num);
+    test::table::run_test_table(quantize_table, [](const auto& c){
+            const auto actual_quantize = geng::quantize(c.raw_num);
 
             EXPECT_EQ(c.expected_quantized, actual_quantize);
             });
@@ -56,118 +56,118 @@ TEST(compare_Quantize, ValidNumbers)
 
 TEST(compare_Predicates, IsZeroScalarReturnTrue)
 {
-    const double zero_pos = 0.0;
+    const auto zero = 0.0;
 
-    const bool result_zero_pos = geng::is_zero(zero_pos);
+    const auto result_is_zero = geng::is_zero(zero);
 
-    EXPECT_TRUE(result_zero_pos);
+    EXPECT_TRUE(result_is_zero);
 }
 
 TEST(compare_Predicates, IsZeroScalarReturnFalse)
 {
-    const double non_zero = 1.0;
+    const auto non_zero = 1.0;
 
-    const bool result_non_zero = geng::is_zero(non_zero);
+    const auto result_non_zero = geng::is_zero(non_zero);
 
     EXPECT_FALSE(result_non_zero);
 }
 
 TEST(compare_Predicates, IsZeroVecReturnTrue)
 {
-    const geng::Vec2 zero_vec = {0.0, 0.0};
+    const auto zero_vec = geng::Vec2{0.0, 0.0};
 
-    const bool result_zero_vec = geng::is_zero(zero_vec);
+    const auto result_is_zero_vec = geng::is_zero(zero_vec);
 
-    EXPECT_TRUE(result_zero_vec);
+    EXPECT_TRUE(result_is_zero_vec);
 }
 
 TEST(compare_Predicates, IsZeroVecReturnFalse)
 {
-    const geng::Vec2 non_zero_vec = {1.0, 1.0};
+    const auto non_zero_vec = geng::Vec2{1.0, 1.0};
 
-    const bool result_non_zero_vec = geng::is_zero(non_zero_vec);
+    const auto result_is_zero_vec = geng::is_zero(non_zero_vec);
 
-    EXPECT_FALSE(result_non_zero_vec);
+    EXPECT_FALSE(result_is_zero_vec);
 }
 
 TEST(compare_Predicates, IsEqualScalarReturnTrueActualEqual)
 {
-    const double v1 = 5.005844;
+    const auto v1 = 5.005844;
 
-    const bool result_equal = geng::is_equal(v1, v1);
+    const auto result_is_equal = geng::is_equal(v1, v1);
 
-    EXPECT_TRUE(result_equal);
+    EXPECT_TRUE(result_is_equal);
 }
 
 TEST(compare_Predicates, IsEqualScalarReturnTrueDifferentDigitsAfterDefaultPrecision)
 {
-    const double v1 = 5.000844 + 0.123e-9;
-    const double v2 = 5.000844 + 0.321e-9;
+    const auto v1 = 5.000844 + 0.123e-9;
+    const auto v2 = 5.000844 + 0.321e-9;
 
-    const bool result_equal = geng::is_equal(v1, v2);
+    const auto result_is_equal = geng::is_equal(v1, v2);
 
-    EXPECT_TRUE(result_equal);
+    EXPECT_TRUE(result_is_equal);
 }
 
 TEST(compare_Predicates, IsEqualScalarReturnFalse)
 {
-    const double v1 = 5.000844000;
-    const double v2 = 5.000844005;
+    const auto v1 = 5.000844000;
+    const auto v2 = 5.000844005;
 
-    const bool result_not_equal = geng::is_equal(v1, v2);
+    const auto result_is_equal = geng::is_equal(v1, v2);
 
-    EXPECT_FALSE(result_not_equal);
+    EXPECT_FALSE(result_is_equal);
 }
 
 TEST(compare_Predicates, IsWithinScalarReturnTrueCorrectOrder)
 {
-    double min = 5.000744;
-    double max = 5.000844;
-    double val_within = 5.00075;
+    const auto min = 5.000744;
+    const auto max = 5.000844;
+    const auto val_within = 5.00075;
 
-    bool result_within = geng::is_within(val_within, min, max);
+    const auto result_is_within = geng::is_within(val_within, min, max);
 
-    EXPECT_TRUE(result_within);
+    EXPECT_TRUE(result_is_within);
 }
 
 TEST(compare_Predicates, IsWithinScalarReturnTrueSwapOrder)
 {
-    double min = 5.000744;
-    double max = 5.000844;
-    double val_within = 5.00075;
+    const auto min = 5.000744;
+    const auto max = 5.000844;
+    const auto val_within = 5.00075;
 
-    bool result_within = geng::is_within(val_within, max, min);
+    const auto result_is_within = geng::is_within(val_within, max, min);
 
-    EXPECT_TRUE(result_within);
+    EXPECT_TRUE(result_is_within);
 }
 
 TEST(compare_Predicates, IsWithinScalarReturnFalseCorrectOrderValGreater)
 {
-    double min = 5.000744;
-    double max = 5.000844;
-    double val_not_within = 6.0;
+    const auto min = 5.000744;
+    const auto max = 5.000844;
+    const auto val_not_within = 6.0;
 
-    bool result_not_within = geng::is_within(val_not_within, min, max);
+    auto result_is_within = geng::is_within(val_not_within, min, max);
 
-    EXPECT_FALSE(result_not_within);
+    EXPECT_FALSE(result_is_within);
 }
 
 TEST(compare_Predicates, IsWithinScalarReturnFalseSwapOrderValLess)
 {
-    double min = 5.000744;
-    double max = 5.000844;
-    double val_not_within = 3.0;
+    const auto min = 5.000744;
+    const auto max = 5.000844;
+    const auto val_not_within = 3.0;
 
-    bool result_not_within = geng::is_within(val_not_within, max, min);
+    const auto result_is_within = geng::is_within(val_not_within, max, min);
 
-    EXPECT_FALSE(result_not_within);
+    EXPECT_FALSE(result_is_within);
 }
 
 TEST(compare_Predicates, CustomQuantizePrecisionIsEqualScalar)
 {
-    double v1 = 5.000844;
-    double v2 = 5.000811;
-    double v3 = 5.000899;
+    const auto v1 = 5.000844;
+    const auto v2 = 5.000811;
+    const auto v3 = 5.000899;
 
     {
         auto q_prec1 = geng::compare::CacheQuantizePrecision({1e-4, 1e+4});

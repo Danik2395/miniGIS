@@ -8,36 +8,36 @@ import gengine.math;
 
 TEST(math_Distance, Euclidean)
 {
-    const geng::Point p1(6.2, 14.3);
-    const geng::Point p2(3.2, 18.3);
-    const double expected_distance = 5.0;
+    const auto p1 = geng::Point{6.2, 14.3};
+    const auto p2 = geng::Point{3.2, 18.3};
+    const auto expected_distance = 5.0;
 
-    const double result_distance = geng::math::distance_euclidean(p1, p2);
+    const auto result_distance = geng::math::distance_euclidean(p1, p2);
 
     EXPECT_DOUBLE_EQ(result_distance, expected_distance);
 }
 
 TEST(math_Distance, PointToSegmentFuncOverloadsEqual)
 {
-    const geng::Point p = {7.7, 15.8};
-    const geng::Point seg_p0  = {5, 5};
-    const geng::Point seg_p1  = {10, 5};
-    const geng::Segment seg(seg_p0, seg_p1);
+    const auto p = geng::Point{7.7, 15.8};
+    const auto seg_p0 = geng::Point{5, 5};
+    const auto seg_p1 = geng::Point{10, 5};
+    const auto seg = geng::Segment{seg_p0, seg_p1};
 
-    const double distance_point_points = geng::math::distance(p, seg_p0, seg_p1);
-    const double distance_point_seg = geng::math::distance(p, seg);
+    const auto distance_point_points = geng::math::distance(p, seg_p0, seg_p1);
+    const auto distance_point_seg = geng::math::distance(p, seg);
 
     EXPECT_DOUBLE_EQ(distance_point_points, distance_point_seg);
 }
 
 TEST(math_Distance, PointToDegeneratedSegment)
 {
-    const geng::Point p = {3.2, 2};
-    const geng::Point seg_p0  = {4.0, 15.0};
-    const geng::Point seg_p1  = {4.0, 15.0};
-    const double expected_distance = geng::math::distance_euclidean(p, seg_p0);
+    const auto p = geng::Point{3.2, 2};
+    const auto seg_p0 = geng::Point{4.0, 15.0};
+    const auto seg_p1 = geng::Point{4.0, 15.0};
+    const auto expected_distance = geng::math::distance_euclidean(p, seg_p0);
 
-    const double result_distance = geng::math::distance(p, seg_p0, seg_p1);
+    const auto result_distance = geng::math::distance(p, seg_p0, seg_p1);
 
     EXPECT_DOUBLE_EQ(result_distance, expected_distance);
 }
@@ -58,7 +58,7 @@ TEST(math_Distance, ValidCases)
 {
     using test::distance::DistanceArrange;
 
-    const std::vector<DistanceArrange> distance_table = {
+    const auto distance_table = std::vector<DistanceArrange>{
         {
             .name = "PointToSegmentPointHasProjectionOnSegment",
             .p = {7.7, 15.8},
@@ -103,8 +103,8 @@ TEST(math_Distance, ValidCases)
         },
     };
 
-    test::table::run_test_table(distance_table, [](const DistanceArrange& c){
-            const double result_distance = geng::math::distance(c.p, c.seg_p0, c.seg_p1);
+    test::table::run_test_table(distance_table, [](const auto& c){
+            const auto result_distance = geng::math::distance(c.p, c.seg_p0, c.seg_p1);
 
             EXPECT_DOUBLE_EQ(result_distance, c.expected_distance);
             });

@@ -89,8 +89,8 @@ bool is_degenerated(const geng::Segment& seg)
 
 double distance_euclidean(geng::Point p0, geng::Point p1)
 {
-    const double dx = p0.x - p1.x;
-    const double dy = p0.y - p1.y;
+    const auto dx = p0.x - p1.x;
+    const auto dy = p0.y - p1.y;
     return std::sqrt(dx * dx + dy * dy);
 }
 
@@ -101,10 +101,10 @@ double distance(geng::Point p, const geng::Segment& seg)
         return geng::math::distance_euclidean(p, seg.p0);
     }
 
-    const geng::Vec2 vec_seg_to_point(seg.p0, p);
-    const geng::Vec2 vec_seg_guiding(seg.p0, seg.p1);
+    const auto vec_seg_to_point = geng::Vec2{seg.p0, p};
+    const auto vec_seg_guiding = geng::Vec2{seg.p0, seg.p1};
 
-    double proj_coeff_on_guiding = geng::math::proj_coeff(vec_seg_guiding, vec_seg_to_point);
+    auto proj_coeff_on_guiding = geng::math::proj_coeff(vec_seg_guiding, vec_seg_to_point);
 
     if (proj_coeff_on_guiding < 0)
     {
@@ -115,7 +115,7 @@ double distance(geng::Point p, const geng::Segment& seg)
         return geng::math::distance_euclidean(p, seg.p1);
     }
 
-    const geng::Point p_projection_on_segment = seg.p0 + vec_seg_guiding * proj_coeff_on_guiding;
+    const auto p_projection_on_segment = seg.p0 + vec_seg_guiding * proj_coeff_on_guiding;
     return geng::math::distance_euclidean(p, p_projection_on_segment);
 }
 
@@ -143,7 +143,7 @@ double area(const geng::Polygon& poly)
     auto areas_outer = outer_trapezoid_peaks | views::transform(area_below_segment);
     auto areas_inner = inner_trapezoid_peaks | views::transform(area_below_segment);
 
-    const double result_area = std::ranges::fold_left(
+    const auto result_area = std::ranges::fold_left(
             areas_outer,
             ranges::fold_left(areas_inner, 0.0, std::plus{}),
             std::plus{}
@@ -156,10 +156,10 @@ geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg)
 {
     using Orient = geng::math::Orientation;
 
-    const geng::Vec2 vec_seg_guiding  = {seg.p0, seg.p1};
-    const geng::Vec2 vec_seg_to_point = {seg.p0, p};
+    const auto vec_seg_guiding  = geng::Vec2{seg.p0, seg.p1};
+    const auto vec_seg_to_point = geng::Vec2{seg.p0, p};
 
-    const double cross_orientation = geng::math::cross(vec_seg_guiding, vec_seg_to_point);
+    const auto cross_orientation = geng::math::cross(vec_seg_guiding, vec_seg_to_point);
 
     if (cross_orientation > 0)            return Orient::LEFT;
     if (geng::is_zero(cross_orientation)) return Orient::COLLINEAR;
@@ -185,10 +185,10 @@ bool is_point_on_segment(geng::Point p, const geng::Segment& seg)
         return false;
     }
 
-    const geng::Vec2 vec_seg_guiding  = {seg.p0, seg.p1};
-    const geng::Vec2 vec_seg_start_to_point = {seg.p0, p};
+    const auto vec_seg_guiding  = geng::Vec2{seg.p0, seg.p1};
+    const auto vec_seg_start_to_point = geng::Vec2{seg.p0, p};
 
-    const double proj_coeff_on_guiding = geng::math::proj_coeff(vec_seg_guiding, vec_seg_start_to_point);
+    const auto proj_coeff_on_guiding = geng::math::proj_coeff(vec_seg_guiding, vec_seg_start_to_point);
 
     return geng::is_within(proj_coeff_on_guiding, 0.0, 1.0);
 }
@@ -212,32 +212,32 @@ std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point 
 
 geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const geng::Segment& seg2)
 {
-    const bool degenerated1 = geng::math::is_degenerated(seg1);
-    const bool degenerated2 = geng::math::is_degenerated(seg2);
+    const auto is_seg1_degenerated = geng::math::is_degenerated(seg1);
+    const auto is_seg2_degenerated = geng::math::is_degenerated(seg2);
 
-    if (degenerated1 && geng::math::is_point_on_segment(seg1.p0, seg2)) return seg1.p0;
-    if (degenerated2 && geng::math::is_point_on_segment(seg2.p0, seg1)) return seg2.p0;
+    if (is_seg1_degenerated && geng::math::is_point_on_segment(seg1.p0, seg2)) return seg1.p0;
+    if (is_seg2_degenerated && geng::math::is_point_on_segment(seg2.p0, seg1)) return seg2.p0;
 
-    if (degenerated1 || degenerated2) return std::monostate();
+    if (is_seg1_degenerated || is_seg2_degenerated) return std::monostate();
 
-    const geng::Vec2 vec_seg1          = {seg1.p0, seg1.p1};
-    const geng::Vec2 vec_seg2          = {seg2.p0, seg2.p1};
-    const geng::Vec2 vec_begin1_begin2 = {seg1.p0, seg2.p0};
+    const auto vec_seg1          = geng::Vec2{seg1.p0, seg1.p1};
+    const auto vec_seg2          = geng::Vec2{seg2.p0, seg2.p1};
+    const auto vec_begin1_begin2 = geng::Vec2{seg1.p0, seg2.p0};
 
-    const double cross_seg1_seg2 = geng::math::cross(vec_seg1, vec_seg2);
+    const auto cross_seg1_seg2 = geng::math::cross(vec_seg1, vec_seg2);
 
     if (!geng::is_equal(cross_seg1_seg2, 0))
     {
-        const double cross_begins_with_seg1 = geng::math::cross(vec_begin1_begin2, vec_seg1);
-        const double cross_begins_with_seg2 = geng::math::cross(vec_begin1_begin2, vec_seg2);
+        const auto cross_begins_with_seg1 = geng::math::cross(vec_begin1_begin2, vec_seg1);
+        const auto cross_begins_with_seg2 = geng::math::cross(vec_begin1_begin2, vec_seg2);
 
         // M(t), N(u) - are points of intersection on seg1 and seg2
         // M(t) = N(u)
         // x1 + t * p_x = x3 + u * q_x
         // y1 + t * p_y = y3 + u * q_y
         // Solve system to get t and u, that represents two variables below
-        const double coeff_seg1 = cross_begins_with_seg2 / cross_seg1_seg2;
-        const double coeff_seg2 = cross_begins_with_seg1 / cross_seg1_seg2;
+        const auto coeff_seg1 = cross_begins_with_seg2 / cross_seg1_seg2;
+        const auto coeff_seg2 = cross_begins_with_seg1 / cross_seg1_seg2;
 
         if (!geng::is_within(coeff_seg1, 0.0, 1.0) ||
             !geng::is_within(coeff_seg2, 0.0, 1.0))
@@ -245,42 +245,42 @@ geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const g
             return std::monostate();
         }
 
-        const geng::Point intersection_point = seg1.p0 + vec_seg1 * coeff_seg1;
+        const auto intersection_point = seg1.p0 + vec_seg1 * coeff_seg1;
 
         return intersection_point;
     }
 
-    const geng::Vec2 vec_begin1_end2 = {seg1.p0, seg2.p1};
+    const auto vec_begin1_end2 = geng::Vec2{seg1.p0, seg2.p1};
 
-    const double cross_to_check_segments_on_one_line = geng::math::cross(vec_begin1_begin2, vec_begin1_end2);
+    const auto cross_to_check_segments_on_one_line = geng::math::cross(vec_begin1_begin2, vec_begin1_end2);
 
     if (!geng::is_equal(cross_to_check_segments_on_one_line, 0))
     {
         return std::monostate();
     }
 
-    const double start_point_proj_coeff = geng::math::proj_coeff(vec_seg1, vec_begin1_begin2);
-    const double end_point_proj_coeff   = geng::math::proj_coeff(vec_seg1, vec_begin1_end2);
+    const auto start_point_proj_coeff = geng::math::proj_coeff(vec_seg1, vec_begin1_begin2);
+    const auto end_point_proj_coeff   = geng::math::proj_coeff(vec_seg1, vec_begin1_end2);
 
     //              *--------------------*   seg1
     //   *--------------------*              seg2
     //              *---------*              intersection_seg
-    const double start_coeff = std::max(0.0, std::min(start_point_proj_coeff, end_point_proj_coeff));
-    const double end_coeff   = std::min(1.0, std::max(start_point_proj_coeff, end_point_proj_coeff));
+    const auto start_coeff = std::max(0.0, std::min(start_point_proj_coeff, end_point_proj_coeff));
+    const auto end_coeff   = std::min(1.0, std::max(start_point_proj_coeff, end_point_proj_coeff));
 
     if (start_coeff > end_coeff)
     {
         return std::monostate();
     }
 
-    const geng::Point intersection_point_begin = seg1.p0 + vec_seg1 * start_coeff;
+    const auto intersection_point_begin = seg1.p0 + vec_seg1 * start_coeff;
 
     if (geng::is_equal(start_coeff, end_coeff))
     {
         return intersection_point_begin;
     }
 
-    const geng::Point intersection_point_end = seg1.p0 + vec_seg1 * end_coeff;
+    const auto intersection_point_end = seg1.p0 + vec_seg1 * end_coeff;
 
     return geng::Segment(intersection_point_begin, intersection_point_end);
 }

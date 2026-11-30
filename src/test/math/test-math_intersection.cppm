@@ -21,8 +21,8 @@ void compare_segment_intersection(const SegmentIntersectionArrange& c)
 {
     const auto result_intersect_in_variant = geng::math::intersection(c.seg1, c.seg2);
     const auto result_intersect = std::get<IntersectionType>(result_intersect_in_variant);
-    const bool result_is_intersecting = geng::math::is_intersect(c.seg1, c.seg2);
-    constexpr bool expected_is_intersecting = !std::same_as<IntersectionType, std::monostate>;
+    const auto result_is_intersecting = geng::math::is_intersect(c.seg1, c.seg2);
+    constexpr auto expected_is_intersecting = !std::same_as<IntersectionType, std::monostate>;
 
     EXPECT_EQ(result_intersect, std::get<IntersectionType>(c.expected_intersect));
     EXPECT_EQ(result_is_intersecting, expected_is_intersecting);
@@ -33,7 +33,7 @@ TEST(math_Intersection, SegmentWithSegmentOnePointIntersection)
 {
     using test::segmentintersection::SegmentIntersectionArrange;
 
-    const std::vector<SegmentIntersectionArrange> segment_intersection_table = {
+    const auto segment_intersection_table = std::vector<SegmentIntersectionArrange>{
         {
             .name = "SinglePointNonCollinearSegmentsIntersection",
             .seg1 = {{1.0, 1.0}, {3.0, 5.0}},
@@ -78,7 +78,7 @@ TEST(math_Intersection, SegmentWithSegmentOnePointIntersection)
         },
     };
 
-    test::table::run_test_table(segment_intersection_table, [](const SegmentIntersectionArrange& c){
+    test::table::run_test_table(segment_intersection_table, [](const auto& c){
             test::segmentintersection::compare_segment_intersection<geng::Point>(c);
             });
 }
@@ -87,7 +87,7 @@ TEST(math_Intersection, SegmentWithSegmentMultiplePointIntersection)
 {
     using test::segmentintersection::SegmentIntersectionArrange;
 
-    const std::vector<SegmentIntersectionArrange> collinear_segment_intersection_table = {
+    const auto collinear_segment_intersection_table = std::vector<SegmentIntersectionArrange>{
         {
             .name = "MultiplePointCollinearArbitrarySegmentsIntersection",
             .seg1 = {{1.0, 1.0}, {3.0, 5.0}},
@@ -108,7 +108,7 @@ TEST(math_Intersection, SegmentWithSegmentMultiplePointIntersection)
         },
     };
 
-    test::table::run_test_table(collinear_segment_intersection_table, [](const SegmentIntersectionArrange& c){
+    test::table::run_test_table(collinear_segment_intersection_table, [](const auto& c){
             test::segmentintersection::compare_segment_intersection<geng::Segment>(c);
             });
 }
@@ -117,7 +117,7 @@ TEST(math_Intersection, SegmentWithSegmentNoIntersection)
 {
     using test::segmentintersection::SegmentIntersectionArrange;
 
-    const std::vector<SegmentIntersectionArrange> segment_no_intersection_table = {
+    const auto segment_no_intersection_table = std::vector<SegmentIntersectionArrange>{
         {
             .name = "NoIntersectionWithInfiniteLineIntersectionPointNotOnAnyOfSegments",
             .seg1 = {{12.0, 9.0}, {21.0, 15.0}},
@@ -150,7 +150,7 @@ TEST(math_Intersection, SegmentWithSegmentNoIntersection)
         },
     };
 
-    test::table::run_test_table(segment_no_intersection_table, [](const SegmentIntersectionArrange& c){
+    test::table::run_test_table(segment_no_intersection_table, [](const auto& c){
             test::segmentintersection::compare_segment_intersection<std::monostate>(c);
             });
 }
@@ -159,7 +159,7 @@ TEST(math_Intersection, DegeneratedSegmentsNoIntersection)
 {
     using test::segmentintersection::SegmentIntersectionArrange;
 
-    const std::vector<SegmentIntersectionArrange> deg_seg_no_intersection_table = {
+    const auto deg_seg_no_intersection_table = std::vector<SegmentIntersectionArrange>{
         {
             .name = "NoIntersectionFirstSegmentDegenerated",
             .seg1 = {{3.0, 9.0}, {3.0, 9.0}},
@@ -180,7 +180,7 @@ TEST(math_Intersection, DegeneratedSegmentsNoIntersection)
         },
     };
 
-    test::table::run_test_table(deg_seg_no_intersection_table, [](const SegmentIntersectionArrange& c){
+    test::table::run_test_table(deg_seg_no_intersection_table, [](const auto& c){
             test::segmentintersection::compare_segment_intersection<std::monostate>(c);
             });
 }
@@ -189,7 +189,7 @@ TEST(math_Intersection, DegeneratedSegmentsOnePointIntersection)
 {
     using test::segmentintersection::SegmentIntersectionArrange;
 
-    const std::vector<SegmentIntersectionArrange> deg_seg_one_point_intersection_table = {
+    const auto deg_seg_one_point_intersection_table = std::vector<SegmentIntersectionArrange>{
         {
             .name = "SinglePointFirstSegmentDegeneratedIntersection",
             .seg1 = {{5.0, 3.0}, {5.0, 3.0}},
@@ -210,7 +210,7 @@ TEST(math_Intersection, DegeneratedSegmentsOnePointIntersection)
         },
     };
 
-    test::table::run_test_table(deg_seg_one_point_intersection_table, [](const SegmentIntersectionArrange& c){
+    test::table::run_test_table(deg_seg_one_point_intersection_table, [](const auto& c){
             test::segmentintersection::compare_segment_intersection<geng::Point>(c);
             });
 }

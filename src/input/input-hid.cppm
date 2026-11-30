@@ -37,7 +37,7 @@ void update_camera_on_mouse_move(geng::Doc& doc)
     {
         auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-        const geng::Vec2 vec_mouse_move = {mouse.last_pos, mouse.pos};
+        const auto vec_mouse_move = geng::Vec2{mouse.last_pos, mouse.pos};
 
         camera.vec_offset -= vec_mouse_move;
     }

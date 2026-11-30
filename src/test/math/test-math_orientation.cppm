@@ -8,10 +8,10 @@ import gengine.math;
 
 TEST(math_Orientation, FuncOverloadsEqual)
 {
-    const geng::Point p(4.3, 2.1);
-    const geng::Point seg_p0(3.9, 4.1);
-    const geng::Point seg_p1(10.2, 15.4);
-    const geng::Segment seg(seg_p0, seg_p1);
+    const auto p = geng::Point{4.3, 2.1};
+    const auto seg_p0 = geng::Point{3.9, 4.1};
+    const auto seg_p1 = geng::Point{10.2, 15.4};
+    const auto seg = geng::Segment{seg_p0, seg_p1};
 
     const auto orient_points = geng::math::orientation(p, seg_p0, seg_p1);
     const auto orient_seg = geng::math::orientation(p, seg);
@@ -36,7 +36,7 @@ TEST(math_Orientation, ValidPoints)
     using test::orientation::OrientationArrange;
     using Orient = geng::math::Orientation;
 
-    const std::vector<OrientationArrange> orientation_table = {
+    const auto orientation_table = std::vector<OrientationArrange>{
         {
             .name = "PointAndSegmentPointPointToRight",
             .p = {9.8, 3.2},
@@ -67,7 +67,7 @@ TEST(math_Orientation, ValidPoints)
         },
     };
 
-    test::table::run_test_table(orientation_table, [](const OrientationArrange& c){
+    test::table::run_test_table(orientation_table, [](const auto& c){
             const auto result_orient = geng::math::orientation(c.p, c.seg_p0, c.seg_p1);
 
             EXPECT_EQ(result_orient, c.expected_orient);

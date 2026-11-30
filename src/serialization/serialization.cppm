@@ -41,20 +41,20 @@ void create_lines_grid(entt::registry& reg)
 {
     auto get_line_x = [](int line_coord) {
 
-        geng::Point x_start = {-1e3, static_cast<double>(line_coord)};
-        geng::Point x_end   = { 1e3, static_cast<double>(line_coord)};
+        auto x_start_p = geng::Point{-1e3, static_cast<double>(line_coord)};
+        auto x_end_p   = geng::Point{ 1e3, static_cast<double>(line_coord)};
 
-        geng::LineString line_x = {{x_start, x_end}};
+        auto line_x = geng::LineString{{x_start_p, x_end_p}};
 
         return line_x;
     };
 
     auto get_line_y = [](int line_coord) {
 
-        geng::Point y_start = {static_cast<double>(line_coord), -1e3};
-        geng::Point y_end   = {static_cast<double>(line_coord),  1e3};
+        auto y_start_p = geng::Point{static_cast<double>(line_coord), -1e3};
+        auto y_end_p   = geng::Point{static_cast<double>(line_coord),  1e3};
 
-        geng::LineString line_y = {{y_start, y_end}};
+        auto line_y = geng::LineString{{y_start_p, y_end_p}};
 
         return line_y;
     };

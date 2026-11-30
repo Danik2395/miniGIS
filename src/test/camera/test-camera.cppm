@@ -34,8 +34,8 @@ protected:
         };
         camera = c.camera;
 
-        const geng::Matrix3 transform_mtx = geng::camera::get_transform_matrix(doc);
-        const geng::Point result_screen_point = geng::camera::world_to_screen(transform_mtx, c.world_point);
+        const auto transform_mtx = geng::camera::get_transform_matrix(doc);
+        const auto result_screen_point = geng::camera::world_to_screen(transform_mtx, c.world_point);
 
         EXPECT_EQ(result_screen_point, c.expected_screen_point);
     }
@@ -47,7 +47,7 @@ TEST_F(camera_Camera, NoTransformations)
 
     auto doc = app.get_current_doc();
 
-    const CameraWorldToScreen c = {
+    const auto c = CameraWorldToScreen{
         .camera = {
             .vec_offset = {0, 0},
             .scale = 1,
@@ -66,7 +66,7 @@ TEST_F(camera_Camera, Pan)
 
     auto doc = app.get_current_doc();
 
-    const CameraWorldToScreen c = {
+    const auto c = CameraWorldToScreen{
         .camera = {
             .vec_offset = {200, 200},
             .scale = 1,
@@ -85,7 +85,7 @@ TEST_F(camera_Camera, Zoom)
 
     auto doc = app.get_current_doc();
 
-    const CameraWorldToScreen c = {
+    const auto c = CameraWorldToScreen{
         .camera = {
             .vec_offset = {0, 0},
             .scale = 2,
@@ -104,7 +104,7 @@ TEST_F(camera_Camera, Rotate)
 
     auto doc = app.get_current_doc();
 
-    const CameraWorldToScreen c = {
+    const auto c = CameraWorldToScreen{
         .camera = {
             .vec_offset = {0, 0},
             .scale = 1,

@@ -22,7 +22,7 @@ geng::RenderUnit create_render_unit(auto&& group)
 
     // п.56
 
-    return geng::RenderUnit(geom, style);
+    return {geom, style};
 }
 
 std::vector<geng::RenderUnit> query_draw_sequence(const geng::Doc& doc)
