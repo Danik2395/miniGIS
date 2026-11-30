@@ -37,9 +37,11 @@ void keep_screen_point_anchored_after_transformation(geng::Camera& camera, geng:
     const auto vec_screen_anchor = screen_anchor.to_Vec2();
     const auto vec_screen_anchor_in_world = vec_screen_anchor + camera.vec_offset;
 
-    const auto transformed_vec_screen_anchor_in_world = vec_screen_anchor_in_world.rotate(angle_delta) * scale_delta - vec_screen_anchor;
+    const auto transformed_vec_screen_anchor_in_world = vec_screen_anchor_in_world.rotate(angle_delta) * scale_delta;
 
-    camera.vec_offset = transformed_vec_screen_anchor_in_world;
+    const auto vec_offset_after_transformations = transformed_vec_screen_anchor_in_world - vec_screen_anchor;
+
+    camera.vec_offset = vec_offset_after_transformations;
 }
 
 void apply_anchor_transform(geng::Doc& doc, geng::Point screen_anchor, double scale_delta, double angle_delta)
