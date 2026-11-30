@@ -33,9 +33,9 @@ geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p)
 geng::Matrix3 create_viewport_coordinates_normalization_matrix(const geng::Viewport& viewport)
 {
     return {
-        1,  0, 0,
-        0, -1, viewport.height,
-        0,  0, 1,
+        1.0,  0.0, 0.0,
+        0.0, -1.0, viewport.height,
+        0.0,  0.0, 1.0,
     };
 }
 
@@ -53,9 +53,9 @@ geng::Matrix3 create_rotate_matrix(const geng::Camera& camera)
     const auto a = camera.angle;
 
     return {
-         std::cos(a), -std::sin(a), 0,
-         std::sin(a),  std::cos(a), 0,
-                   0,            0, 1,
+         std::cos(a), -std::sin(a), 0.0,
+         std::sin(a),  std::cos(a), 0.0,
+                 0.0,          0.0, 1.0,
     };
 }
 
@@ -63,18 +63,18 @@ geng::Matrix3 create_zoom_matrix(const geng::Camera& camera)
 {
     const auto s = camera.scale;
     return {
-        s, 0, 0,
-        0, s, 0,
-        0, 0, 1,
+        s, 0.0, 0.0,
+        0.0, s, 0.0,
+        0.0, 0.0, 1.0,
     };
 }
 
 geng::Matrix3 create_pan_matrix(const geng::Camera& camera)
 {
     return {
-        1, 0, -camera.vec_offset.x,
-        0, 1, -camera.vec_offset.y,
-        0, 0, 1,
+        1.0, 0.0, -camera.vec_offset.x,
+        0.0, 1.0, -camera.vec_offset.y,
+        0.0, 0.0, 1.0,
     };
 }
 

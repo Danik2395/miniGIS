@@ -9,7 +9,7 @@ import gengine.types;
 TEST(types_Point, PointsEqualNanAssert)
 {
     const auto nan_point = geng::Point{NAN, NAN};
-    const auto normal_point = geng::Point{0, 5.0};
+    const auto normal_point = geng::Point{0.0, 5.0};
 
     ASSERT_DEBUG_DEATH(std::ignore = (nan_point == normal_point), "NaN");
 }

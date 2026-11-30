@@ -20,8 +20,8 @@ struct CameraWorldToScreen
 class camera_Camera : public test::base::GeoTestBase
 {
 protected:
-    static constexpr double vh = 500;
-    static constexpr double vw = 800;
+    static constexpr double vh = 500.0;
+    static constexpr double vw = 800.0;
 
     void test_world_to_screen(geng::Doc& doc, const test::camera::CameraWorldToScreen& c)
     {
@@ -49,9 +49,9 @@ TEST_F(camera_Camera, NoTransformations)
 
     const auto c = CameraWorldToScreen{
         .camera = {
-            .vec_offset = {0, 0},
-            .scale = 1,
-            .angle = 0,
+            .vec_offset = {0.0, 0.0},
+            .scale = 1.0,
+            .angle = 0.0,
         },
         .world_point = {0.0, 0.0},
         .expected_screen_point = {vw / 2, vh / 2},
@@ -68,9 +68,9 @@ TEST_F(camera_Camera, Pan)
 
     const auto c = CameraWorldToScreen{
         .camera = {
-            .vec_offset = {200, 200},
-            .scale = 1,
-            .angle = 0,
+            .vec_offset = {200.0, 200.0},
+            .scale = 1.0,
+            .angle = 0.0,
         },
         .world_point = {250.0, 210.0},
         .expected_screen_point = {vw / 2 + 50.0, vh / 2 - 10.0},
@@ -87,9 +87,9 @@ TEST_F(camera_Camera, Zoom)
 
     const auto c = CameraWorldToScreen{
         .camera = {
-            .vec_offset = {0, 0},
-            .scale = 2,
-            .angle = 0,
+            .vec_offset = {0.0, 0.0},
+            .scale = 2.0,
+            .angle = 0.0,
         },
         .world_point = {0.0, 0.0},
         .expected_screen_point = {vw, 0.0},
@@ -106,8 +106,8 @@ TEST_F(camera_Camera, Rotate)
 
     const auto c = CameraWorldToScreen{
         .camera = {
-            .vec_offset = {0, 0},
-            .scale = 1,
+            .vec_offset = {0.0, 0.0},
+            .scale = 1.0,
             .angle = geng::math::deg_to_rad(90.0),
         },
         .world_point = {0.0, 0.0},

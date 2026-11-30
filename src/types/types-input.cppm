@@ -16,8 +16,8 @@ namespace geng
 {
 struct Viewport
 {
-    double height = 0;
-    double width = 0;
+    double height = 0.0;
+    double width = 0.0;
     // geng::Box box;
 };
 

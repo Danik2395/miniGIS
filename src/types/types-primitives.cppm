@@ -41,7 +41,7 @@ namespace geng
 {
 struct Point
 {
-    double x = 0, y = 0;
+    double x = 0.0, y = 0.0;
 
     [[nodiscard]]
     std::strong_ordering operator<=>(const Point& other_p) const
@@ -130,7 +130,7 @@ private:
 
 public:
 
-    double x = 0, y = 0;
+    double x = 0.0, y = 0.0;
 
     Vec2() = default;
 

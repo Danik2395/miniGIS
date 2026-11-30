@@ -46,9 +46,9 @@ TEST(types_Matrix3, ConstructorDiagonal)
     const auto diagonal_mtx = geng::Matrix3::Diagonal(v);
 
     test::matrix3::expect_matrix(diagonal_mtx,
-            v, 0, 0,
-            0, v, 0,
-            0, 0, v
+            v, 0.0, 0.0,
+            0.0, v, 0.0,
+            0.0, 0.0, v
             );
 }
 
@@ -129,19 +129,19 @@ TEST(types_Matrix3, RandomAccessWithTwoArguments)
 TEST(types_Matrix3, MultiplyMatrixOnMatrix)
 {
     const auto mtx1 = geng::Matrix3{
-        0, 1, 2,
-        3, 4, 5,
-        6, 7, 8,
+        0.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0,
     };
     const auto mtx2 = geng::Matrix3{
-        8, 7, 6,
-        5, 4, 3,
-        2, 1, 0,
+        8.0, 7.0, 6.0,
+        5.0, 4.0, 3.0,
+        2.0, 1.0, 0.0,
     };
     const auto expected_mtx = geng::Matrix3{
-         9,  6,  3,
-        54, 42, 30,
-        99, 78, 57
+         9.0,  6.0,  3.0,
+        54.0, 42.0, 30.0,
+        99.0, 78.0, 57.0
     };
 
     const auto result_mtx = mtx1 * mtx2;
@@ -152,11 +152,11 @@ TEST(types_Matrix3, MultiplyMatrixOnMatrix)
 TEST(types_Matrix3, MultiplyVec)
 {
     const auto mtx = geng::Matrix3{
-        4, 0, 5,
-        0, 4, 3,
-        0, 0, 1
+        4.0, 0.0, 5.0,
+        0.0, 4.0, 3.0,
+        0.0, 0.0, 1.0
     };
-    const auto vec = geng::Vec2{5, 8};
+    const auto vec = geng::Vec2{5.0, 8.0};
     const auto vec_expected = geng::Vec2{20 + 5, 32 + 3};
 
     const auto result_vec = mtx * vec;
@@ -168,11 +168,11 @@ TEST(types_Matrix3, MultiplyVec)
 TEST(types_Matrix3, MultiplyPoint)
 {
     const auto mtx = geng::Matrix3{
-        4, 0, 5,
-        0, 4, 3,
-        0, 0, 1
+        4.0, 0.0, 5.0,
+        0.0, 4.0, 3.0,
+        0.0, 0.0, 1.0
     };
-    const auto point = geng::Point{5, 8};
+    const auto point = geng::Point{5.0, 8.0};
     const auto point_expected = geng::Point{20 + 5, 32 + 3};
 
     const auto result_point = mtx * point;
@@ -183,15 +183,15 @@ TEST(types_Matrix3, MultiplyPoint)
 TEST(types_Matrix3, MultiplyScalar)
 {
     const auto mtx = geng::Matrix3{
-        0, 1, 2,
-        3, 4, 5,
-        6, 7, 8
+        0.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0
     };
-    const auto scalar = 3;
+    const auto scalar = 3.0;
     const auto expected_mtx = geng::Matrix3{
-         0,  3,  6,
-         9, 12, 15,
-        18, 21, 24
+         0.0,  3.0,  6.0,
+         9.0, 12.0, 15.0,
+        18.0, 21.0, 24.0
     };
 
     const auto result_mtx = mtx * scalar;
@@ -201,9 +201,9 @@ TEST(types_Matrix3, MultiplyScalar)
 
 TEST(types_Matrix3, Addition)
 {
-    const auto mtx1 = geng::Matrix3::Full(5);
-    const auto mtx2 = geng::Matrix3::Full(1);
-    const auto expected_mtx = geng::Matrix3::Full(6);
+    const auto mtx1 = geng::Matrix3::Full(5.0);
+    const auto mtx2 = geng::Matrix3::Full(1.0);
+    const auto expected_mtx = geng::Matrix3::Full(6.0);
 
     const auto result_mtx = mtx1 + mtx2;
 
@@ -212,9 +212,9 @@ TEST(types_Matrix3, Addition)
 
 TEST(types_Matrix3, Substraction)
 {
-    const auto mtx1 = geng::Matrix3::Full(5);
-    const auto mtx2 = geng::Matrix3::Full(1);
-    const auto expected_mtx = geng::Matrix3::Full(4);
+    const auto mtx1 = geng::Matrix3::Full(5.0);
+    const auto mtx2 = geng::Matrix3::Full(1.0);
+    const auto expected_mtx = geng::Matrix3::Full(4.0);
 
     const auto result_mtx = mtx1 - mtx2;
 
@@ -225,11 +225,11 @@ TEST(types_Matrix3, Substraction)
 TEST(types_Matrix3, Determinant)
 {
     const auto mtx = geng::Matrix3{
-        1, 1, 2,
-        3, 4, 5,
-        6, 7, 8
+        1.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0
     };
-    const auto expected_det = -3;
+    const auto expected_det = -3.0;
 
     const auto result_det = mtx.det();
 
@@ -239,9 +239,9 @@ TEST(types_Matrix3, Determinant)
 TEST(types_Matrix3, Minor)
 {
     const auto mtx = geng::Matrix3{
-        1, 1, 2,
-        3, 4, 5,
-        6, 7, 8
+        1.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0
     };
 
     const auto expected_minor00 = -3.0;
@@ -278,14 +278,14 @@ TEST(types_Matrix3, Minor)
 TEST(types_Matrix3, Transpose)
 {
     const auto mtx = geng::Matrix3{
-        1, 1, 2,
-        3, 4, 5,
-        6, 7, 8
+        1.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0
     };
     const auto expected_transposed = geng::Matrix3{
-        1, 3, 6,
-        1, 4, 7,
-        2, 5, 8,
+        1.0, 3.0, 6.0,
+        1.0, 4.0, 7.0,
+        2.0, 5.0, 8.0,
     };
 
     const auto result_transposed = mtx.transposed();
@@ -297,14 +297,14 @@ TEST(types_Matrix3, Transpose)
 TEST(types_Matrix3, Inverse)
 {
     const auto mtx = geng::Matrix3{
-        1, 1, 2,
-        3, 4, 5,
-        6, 7, 8
+        1.0, 1.0, 2.0,
+        3.0, 4.0, 5.0,
+        6.0, 7.0, 8.0
     };
     const auto expected_inverse = geng::Matrix3{
          1.0, -2.0,      1.0,
-        -2.0,  4.0/3.0, -1.0/3,
-         1.0,  1.0/3.0, -1.0/3,
+        -2.0,  4.0/3.0, -1.0/3.0,
+         1.0,  1.0/3.0, -1.0/3.0,
     };
 
     const auto result_inverse = mtx.inverse();
@@ -315,9 +315,9 @@ TEST(types_Matrix3, Inverse)
 TEST(types_Matrix3, InverseZeroDeterminantAssert)
 {
     const auto mtx = geng::Matrix3{
-        1, 1, 2,
-        0, 0, 0,
-        6, 7, 8
+        1.0, 1.0, 2.0,
+        0.0, 0.0, 0.0,
+        6.0, 7.0, 8.0
     };
 
     EXPECT_DEBUG_DEATH(std::ignore = mtx.inverse(), "determinant must be non-zero");

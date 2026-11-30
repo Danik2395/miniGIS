@@ -226,7 +226,7 @@ geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const g
 
     const auto cross_seg1_seg2 = geng::math::cross(vec_seg1, vec_seg2);
 
-    if (!geng::is_equal(cross_seg1_seg2, 0))
+    if (!geng::is_equal(cross_seg1_seg2, 0.0))
     {
         const auto cross_begins_with_seg1 = geng::math::cross(vec_begin1_begin2, vec_seg1);
         const auto cross_begins_with_seg2 = geng::math::cross(vec_begin1_begin2, vec_seg2);
@@ -254,7 +254,7 @@ geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const g
 
     const auto cross_to_check_segments_on_one_line = geng::math::cross(vec_begin1_begin2, vec_begin1_end2);
 
-    if (!geng::is_equal(cross_to_check_segments_on_one_line, 0))
+    if (!geng::is_equal(cross_to_check_segments_on_one_line, 0.0))
     {
         return std::monostate();
     }

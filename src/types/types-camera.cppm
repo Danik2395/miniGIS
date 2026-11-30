@@ -14,8 +14,8 @@ struct Camera
 {
     geng::Vec2 vec_offset;
 
-    double scale = 1;
+    double scale = 1.0;
 
-    double angle = 0;
+    double angle = 0.0;
 };
 } // namespace geng

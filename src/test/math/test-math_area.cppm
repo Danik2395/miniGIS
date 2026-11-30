@@ -7,11 +7,11 @@ import gengine.math;
 TEST(math_Area, PolygonWktCorrectWithoutInner)
 {
     const auto poly_only_outer = geng::Polygon{{
-        {15, 5},
-        {15, 15},
-        {5, 15},
-        {5, 5},
-        {15, 5}
+        {15.0, 5.0},
+        {15.0, 15.0},
+        {5.0, 15.0},
+        {5.0, 5.0},
+        {15.0, 5.0}
     },
         {}
     };
@@ -26,19 +26,19 @@ TEST(math_Area, PolygonWktCorrectFullPoly)
 {
     const auto poly_full = geng::Polygon{
         {
-            {15, 5},
-            {15, 15},
-            {5, 15},
-            {5, 5},
-            {15, 5}
+            {15.0, 5.0},
+            {15.0, 15.0},
+            {5.0, 15.0},
+            {5.0, 5.0},
+            {15.0, 5.0}
         },
         {
             {
-                {5, 5},
-                {5, 10},
-                {10, 10},
-                {10, 5},
-                {5, 5}
+                {5.0, 5.0},
+                {5.0, 10.0},
+                {10.0, 10.0},
+                {10.0, 5.0},
+                {5.0, 5.0}
             }
         }
     };

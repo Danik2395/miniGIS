@@ -27,10 +27,10 @@ TEST(math_Predicates, IsDegeneratedSegReturnFalse)
 
 TEST(math_Predicates, IsPointOnSegmentFuncOverloadsEqual)
 {
-    const auto seg_p0 = geng::Point{1, 3};
-    const auto seg_p1 = geng::Point{5, 7};
+    const auto seg_p0 = geng::Point{1.0, 3.0};
+    const auto seg_p1 = geng::Point{5.0, 7.0};
     const auto seg = geng::Segment{seg_p0, seg_p1};
-    const auto point_on_segment = geng::Point{3, 5};
+    const auto point_on_segment = geng::Point{3.0, 5.0};
 
     const auto result_is_point_on_seg_points = geng::math::is_point_on_segment(point_on_segment, seg_p0, seg_p1);
     const auto result_is_point_on_seg_seg = geng::math::is_point_on_segment(point_on_segment, seg);

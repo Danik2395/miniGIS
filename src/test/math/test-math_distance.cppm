@@ -20,8 +20,8 @@ TEST(math_Distance, Euclidean)
 TEST(math_Distance, PointToSegmentFuncOverloadsEqual)
 {
     const auto p = geng::Point{7.7, 15.8};
-    const auto seg_p0 = geng::Point{5, 5};
-    const auto seg_p1 = geng::Point{10, 5};
+    const auto seg_p0 = geng::Point{5.0, 5.0};
+    const auto seg_p1 = geng::Point{10.0, 5.0};
     const auto seg = geng::Segment{seg_p0, seg_p1};
 
     const auto distance_point_points = geng::math::distance(p, seg_p0, seg_p1);
