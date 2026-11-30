@@ -9,9 +9,9 @@ import gengine.doc;
 
 export namespace geng::camera
 {
-geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p);
+constexpr geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p) noexcept;
 
-geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p);
+constexpr geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p) noexcept;
 
 geng::Matrix3 get_transform_matrix(const geng::Doc& doc);
 } // namespace geng::camera
@@ -20,17 +20,17 @@ geng::Matrix3 get_transform_matrix(const geng::Doc& doc);
 
 namespace geng::camera
 {
-geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p)
+constexpr geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p) noexcept
 {
     return mtx * p;
 }
 
-geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p)
+constexpr geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p) noexcept
 {
     return mtx.inverse() * p;
 }
 
-geng::Matrix3 create_viewport_coordinates_normalization_matrix(const geng::Viewport& viewport)
+constexpr geng::Matrix3 create_viewport_coordinates_normalization_matrix(const geng::Viewport& viewport) noexcept
 {
     return {
         1.0,  0.0, 0.0,
@@ -39,7 +39,7 @@ geng::Matrix3 create_viewport_coordinates_normalization_matrix(const geng::Viewp
     };
 }
 
-geng::Matrix3 create_center_matrix(const geng::Viewport& viewport)
+constexpr geng::Matrix3 create_center_matrix(const geng::Viewport& viewport) noexcept
 {
     return {
         1.0, 0.0, viewport.width / 2,
@@ -48,7 +48,7 @@ geng::Matrix3 create_center_matrix(const geng::Viewport& viewport)
     };
 }
 
-geng::Matrix3 create_rotate_matrix(const geng::Camera& camera)
+geng::Matrix3 create_rotate_matrix(const geng::Camera& camera) noexcept
 {
     const auto a = camera.angle;
 
@@ -59,7 +59,7 @@ geng::Matrix3 create_rotate_matrix(const geng::Camera& camera)
     };
 }
 
-geng::Matrix3 create_zoom_matrix(const geng::Camera& camera)
+constexpr geng::Matrix3 create_zoom_matrix(const geng::Camera& camera) noexcept
 {
     const auto s = camera.scale;
     return {
@@ -69,7 +69,7 @@ geng::Matrix3 create_zoom_matrix(const geng::Camera& camera)
     };
 }
 
-geng::Matrix3 create_pan_matrix(const geng::Camera& camera)
+constexpr geng::Matrix3 create_pan_matrix(const geng::Camera& camera) noexcept
 {
     return {
         1.0, 0.0, -camera.vec_offset.x,
@@ -78,7 +78,7 @@ geng::Matrix3 create_pan_matrix(const geng::Camera& camera)
     };
 }
 
-geng::Matrix3 create_camera_matrix(const geng::Camera& camera, const geng::Viewport viewport)
+geng::Matrix3 create_camera_matrix(const geng::Camera& camera, const geng::Viewport& viewport) noexcept
 {
     const auto pan_mtx = geng::camera::create_pan_matrix(camera);
     const auto zoom_mtx = geng::camera::create_zoom_matrix(camera);

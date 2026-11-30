@@ -44,7 +44,7 @@ struct Point
     double x = 0.0, y = 0.0;
 
     [[nodiscard]]
-    std::strong_ordering operator<=>(const Point& other_p) const
+    std::strong_ordering operator<=>(const Point& other_p) const noexcept
     {
         assert(!std::isnan(x) && !std::isnan(other_p.x) &&
                !std::isnan(y) && !std::isnan(other_p.y) &&
@@ -59,16 +59,16 @@ struct Point
     }
 
     [[nodiscard]]
-    bool operator==(const Point& other_p) const
+    bool operator==(const Point& other_p) const noexcept
     {
         return (*this <=> other_p) == 0;
     }
 
-    Point operator+(geng::Vec2 vec) const;
+    constexpr Point operator+(geng::Vec2 vec) const noexcept;
 
-    Point operator-(geng::Vec2 vec) const;
+    constexpr Point operator-(geng::Vec2 vec) const noexcept;
 
-    geng::Vec2 to_Vec2() const;
+    constexpr geng::Vec2 to_Vec2() const noexcept;
 };
 
 struct Segment
@@ -77,7 +77,7 @@ struct Segment
     geng::Point p1;
 
     [[nodiscard]]
-    bool operator==(const Segment& other_seg) const
+    bool operator==(const Segment& other_seg) const noexcept
     {
         return p0 == other_seg.p0 && p1 == other_seg.p1;
     }
@@ -88,7 +88,7 @@ struct LineString
     std::vector<geng::Point> points;
 
     [[nodiscard]]
-    bool operator==(const LineString& other_line) const
+    bool operator==(const LineString& other_line) const noexcept
     {
         return points == other_line.points;
     }
@@ -100,7 +100,7 @@ struct Polygon
     std::vector<std::vector<geng::Point>> inner;
 
     [[nodiscard]]
-    bool operator==(const Polygon& other_poly) const
+    bool operator==(const Polygon& other_poly) const noexcept
     {
         return outer == other_poly.outer && inner == other_poly.inner;
     }
@@ -112,7 +112,7 @@ concept VecOper = std::invocable<Fn, double, double>;
 struct Vec2
 {
 private:
-    auto& apply_operator(this auto& self, Vec2 other_vec, VecOper auto oper)
+    constexpr auto& apply_operator(this auto& self, Vec2 other_vec, VecOper auto oper) noexcept
     {
         self.x = oper(self.x, other_vec.x);
         self.y = oper(self.y, other_vec.y);
@@ -120,7 +120,7 @@ private:
         return self;
     }
 
-    auto& apply_operator(this auto& self, double scalar, VecOper auto oper)
+    constexpr auto& apply_operator(this auto& self, double scalar, VecOper auto oper) noexcept
     {
         self.x = oper(self.x, scalar);
         self.y = oper(self.y, scalar);
@@ -132,16 +132,16 @@ public:
 
     double x = 0.0, y = 0.0;
 
-    Vec2() = default;
+    constexpr Vec2() = default;
 
-    Vec2(double x, double y) : x(x), y(y) {}
+    constexpr Vec2(double x, double y) noexcept : x(x), y(y) {}
 
-    explicit Vec2(geng::Point p0, geng::Point p1) :
+    explicit constexpr Vec2(geng::Point p0, geng::Point p1) noexcept :
         x(p1.x - p0.x),
         y(p1.y - p0.y)
     {}
 
-    Vec2(std::initializer_list<geng::Point> point_sequence) :
+    constexpr Vec2(std::initializer_list<geng::Point> point_sequence) noexcept :
         Vec2(
                 point_sequence.size() > 0 ? *point_sequence.begin()       : geng::Point{},
                 point_sequence.size() > 1 ? *(point_sequence.begin() + 1) : geng::Point{}
@@ -151,37 +151,37 @@ public:
     }
 
     [[nodiscard]]
-    double operator*(Vec2 other_vec) const
+    constexpr double operator*(Vec2 other_vec) const noexcept
     {
         return x * other_vec.x + y * other_vec.y;
     }
 
-    auto& operator+=(this auto& self, Vec2 other_vec) { return self.apply_operator(other_vec, std::plus{}); }
-    auto& operator-=(this auto& self, Vec2 other_vec) { return self.apply_operator(other_vec, std::minus{}); }
-    auto& operator*=(this auto& self, double scalar)  { return self.apply_operator(scalar, std::multiplies{}); }
+    constexpr auto& operator+=(this auto& self, Vec2 other_vec) noexcept { return self.apply_operator(other_vec, std::plus{}); }
+    constexpr auto& operator-=(this auto& self, Vec2 other_vec) noexcept { return self.apply_operator(other_vec, std::minus{}); }
+    constexpr auto& operator*=(this auto& self, double scalar)  noexcept { return self.apply_operator(scalar, std::multiplies{}); }
 
-    friend auto operator+(Vec2 self, Vec2 other_vec) { return self += other_vec; }
-    friend auto operator-(Vec2 self, Vec2 other_vec) { return self -= other_vec; }
-    friend auto operator*(Vec2 self, double scalar)  { return self *= scalar; }
+    friend constexpr auto operator+(Vec2 self, Vec2 other_vec) noexcept { return self += other_vec; }
+    friend constexpr auto operator-(Vec2 self, Vec2 other_vec) noexcept { return self -= other_vec; }
+    friend constexpr auto operator*(Vec2 self, double scalar)  noexcept { return self *= scalar; }
 
     [[nodiscard]]
-    double length() const
+    double length() const noexcept
     {
         return std::hypot(x, y);
     }
 
     [[nodiscard]]
-    double projection(Vec2 vec_projected) const
+    double projection(Vec2 vec_projected) const noexcept
     {
         return (*this * vec_projected) / length();
     }
 
-    Vec2 rotate(double radians) const
+    Vec2 rotate(double radians) const noexcept
     {
         return {x * std::cos(radians) - y * std::sin(radians), x * std::sin(radians) + y * std::cos(radians)};
     }
 
-    geng::Point to_Point() const
+    constexpr geng::Point to_Point() const noexcept
     {
         return {x, y};
     }
@@ -199,7 +199,7 @@ private:
         DIAGONAL
     };
 
-    explicit Matrix3(double val, InitType init_type) : m{}
+    explicit constexpr Matrix3(double val, InitType init_type) noexcept : m{}
     {
         if (init_type == InitType::DIAGONAL)
         {
@@ -215,7 +215,7 @@ private:
     }
 
     [[nodiscard]]
-    auto two_indexes_view() const
+    constexpr auto two_indexes_view() const noexcept
     {
         auto line_view = std::views::iota(size_t(0), size_t(3));
         auto view_two_indexes = std::views::cartesian_product(line_view, line_view);
@@ -234,23 +234,23 @@ public:
         : m{m0, m1, m2, m3, m4, m5, m6, m7, m8}
     {}
 
-    static Matrix3 Full(double val)
+    static constexpr Matrix3 Full(double val) noexcept
     {
         return Matrix3(val, geng::Matrix3::InitType::FULL);
     }
 
-    static Matrix3 Diagonal(double val)
+    static constexpr Matrix3 Diagonal(double val) noexcept
     {
         return Matrix3(val, geng::Matrix3::InitType::DIAGONAL);
     }
 
-    Matrix3(std::initializer_list<double> double_sequence)
+    constexpr Matrix3(std::initializer_list<double> double_sequence) noexcept
     {
         assert(double_sequence.size() == 9 && "Matrix3: must be 9 values in initialization list.");
         std::ranges::copy(double_sequence | std::views::take(9), m.begin());
     }
 
-    explicit Matrix3(geng::Vec2 vec1, geng::Vec2 vec2 = {}, geng::Vec2 vec3 = {})
+    explicit constexpr Matrix3(geng::Vec2 vec1, geng::Vec2 vec2 = {}, geng::Vec2 vec3 = {}) noexcept
     {
         m = {
             vec1.x, vec2.x, vec3.x,
@@ -260,7 +260,7 @@ public:
     }
 
 
-    Matrix3(std::initializer_list<geng::Vec2> vec_sequense) :
+    constexpr Matrix3(std::initializer_list<geng::Vec2> vec_sequense) noexcept :
         Matrix3(
                 vec_sequense.size() > 0 ?  *vec_sequense.begin()      : geng::Vec2{},
                 vec_sequense.size() > 1 ? *(vec_sequense.begin() + 1) : geng::Vec2{},
@@ -270,15 +270,15 @@ public:
         assert(vec_sequense.size() <= 3 && "Matrix3: too many arguments in initializion list.");
     }
 
-    [[nodiscard]] auto& operator[](this auto&& self, size_t i, size_t j) { return self.m[i * 3 + j]; }
+    [[nodiscard]] constexpr auto& operator[](this auto&& self, size_t i, size_t j) noexcept { return self.m[i * 3 + j]; }
 
-    [[nodiscard]] auto begin(this auto&& self) { return self.m.begin(); }
-    [[nodiscard]] auto end(this auto&& self)   { return self.m.end(); }
+    [[nodiscard]] constexpr auto begin(this auto&& self) noexcept { return self.m.begin(); }
+    [[nodiscard]] constexpr auto end(this auto&& self)   noexcept { return self.m.end(); }
 
-    [[nodiscard]] auto size() const { return m.size(); }
+    [[nodiscard]] constexpr auto size() const noexcept { return m.size(); }
 
     [[nodiscard]]
-    Matrix3 operator*(const Matrix3& other_mtx) const
+    constexpr Matrix3 operator*(const Matrix3& other_mtx) const noexcept
     {
         auto get_multiplied_elem = [&other_mtx, this](const auto& indexes) {
             const auto [i, j] = indexes;
@@ -297,31 +297,31 @@ public:
         return multiplication_mtx;
     }
 
-    geng::Vec2 operator*(const geng::Vec2& vec) const
+    constexpr geng::Vec2 operator*(const geng::Vec2& vec) const noexcept
     {
         const auto [x, y] = scale_two_points(vec.x, vec.y);
         return {x, y};
     }
 
-    geng::Point operator*(const geng::Point& p) const
+    constexpr geng::Point operator*(const geng::Point& p) const noexcept
     {
         const auto [x, y] = scale_two_points(p.x, p.y);
         return {x, y};
     }
 
-    Matrix3 operator*(double scalar)            const { return zip_with_oper(scalar, std::multiplies{}); }
-    Matrix3 operator+(const Matrix3& other_mtx) const { return zip_with_oper(other_mtx, std::plus{}); }
-    Matrix3 operator-(const Matrix3& other_mtx) const { return zip_with_oper(other_mtx, std::minus{}); }
+    constexpr Matrix3 operator*(double scalar)            const noexcept { return zip_with_oper(scalar, std::multiplies{}); }
+    constexpr Matrix3 operator+(const Matrix3& other_mtx) const noexcept { return zip_with_oper(other_mtx, std::plus{}); }
+    constexpr Matrix3 operator-(const Matrix3& other_mtx) const noexcept { return zip_with_oper(other_mtx, std::minus{}); }
 
     [[nodiscard]]
-    double det() const
+    constexpr double det() const noexcept
     {
         // On the third row
         return m[6] * minor(2, 0) - m[7] * minor(2, 1) + m[8] * minor(2, 2);
     }
 
     [[nodiscard]]
-    double minor(size_t i, size_t j) const
+    constexpr double minor(size_t i, size_t j) const noexcept
     {
         const size_t r0 = (i == 0) ? 1 : 0;
         const size_t r1 = (i == 2) ? 1 : 2;
@@ -331,7 +331,7 @@ public:
         return (*this)[r0, c0] * (*this)[r1, c1] - (*this)[r0, c1] * (*this)[r1, c0];
     }
 
-    Matrix3 transposed() const
+    constexpr Matrix3 transposed() const noexcept
     {
         return {
             m[0], m[3], m[6],
@@ -340,7 +340,7 @@ public:
         };
     }
 
-    Matrix3 inverse() const
+    constexpr Matrix3 inverse() const noexcept
     {
         assert((*this).det() != 0 && "Matrix3::inverse: determinant must be non-zero.");
 
@@ -354,7 +354,7 @@ public:
     }
 
 private:
-    std::tuple<double, double> scale_two_points(double x, double y) const
+    constexpr std::tuple<double, double> scale_two_points(double x, double y) const noexcept
     {
         return {
             (*this)[0, 0] * x + (*this)[0, 1] * y + (*this)[0, 2],
@@ -362,14 +362,14 @@ private:
         };
     }
 
-    Matrix3 zip_with_oper(const Matrix3& other_mtx, geng::ZipMatrixOper auto oper) const
+    constexpr Matrix3 zip_with_oper(const Matrix3& other_mtx, geng::ZipMatrixOper auto oper) const noexcept
     {
         Matrix3 result_mtx;
         std::transform(begin(), end(), other_mtx.begin(), result_mtx.begin(), oper);
         return result_mtx;
     }
 
-    Matrix3 zip_with_oper(double scalar, geng::ZipMatrixOper auto oper) const
+    constexpr Matrix3 zip_with_oper(double scalar, geng::ZipMatrixOper auto oper) const noexcept
     {
         Matrix3 result_mtx;
         std::transform(begin(), end(), result_mtx.begin(), [&oper, &scalar](double v){ return oper(scalar, v); });
@@ -380,17 +380,17 @@ private:
 
 namespace geng
 {
-inline geng::Point geng::Point::operator+(geng::Vec2 vec) const
+inline constexpr geng::Point geng::Point::operator+(geng::Vec2 vec) const noexcept
 {
     return {this->x + vec.x, this->y + vec.y};
 }
 
-inline geng::Point geng::Point::operator-(geng::Vec2 vec) const
+inline constexpr geng::Point geng::Point::operator-(geng::Vec2 vec) const noexcept
 {
     return {this->x - vec.x, this->y - vec.y};
 }
 
-inline geng::Vec2 geng::Point::to_Vec2() const
+inline constexpr geng::Vec2 geng::Point::to_Vec2() const noexcept
 {
     return {this->x, this->y};
 }

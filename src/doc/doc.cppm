@@ -83,7 +83,7 @@ public:
 
         if (id == current_doc_id)
         {
-            set_current_doc_guard();
+            set_current_doc_docIdGuard();
         }
     }
 
@@ -91,7 +91,7 @@ public:
     {
         documents_registers.clear();
 
-        set_current_doc_guard();
+        set_current_doc_docIdGuard();
     }
 
     void set_current_doc_id(geng::IdDoc id)
@@ -102,7 +102,7 @@ public:
     }
 
     [[nodiscard]]
-    geng::IdDoc id_current_doc() const
+    geng::IdDoc id_current_doc() const noexcept
     {
         return current_doc_id;
     }
@@ -127,7 +127,7 @@ private:
         assert(documents_registers.find(id) != documents_registers.end() && "AppState: No such document.");
     }
 
-    void set_current_doc_guard()
+    void set_current_doc_docIdGuard() noexcept
     {
         current_doc_id = docIdGuard;
     }

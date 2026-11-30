@@ -24,7 +24,7 @@ struct Color
     uint8_t b = 0;
     uint8_t a = 255;
 
-    static constexpr Color RGBA(uint32_t hex)
+    static constexpr Color RGBA(uint32_t hex) noexcept
     {
         return Color{
             static_cast<uint8_t>(hex >> 24 & 0x000000FF),
@@ -34,7 +34,7 @@ struct Color
         };
     }
 
-    static constexpr Color RGB(uint32_t hex)
+    static constexpr Color RGB(uint32_t hex) noexcept
     {
         assert(hex <= 0xFFFFFF &&  "Color::RGB: hex must be in RGB format.");
 

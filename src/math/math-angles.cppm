@@ -10,30 +10,30 @@ export namespace geng::math
 {
 template<std::floating_point T>
 [[nodiscard]]
-T rad_to_deg(T rad)
+constexpr T rad_to_deg(T rad) noexcept
 {
     return rad * (static_cast<T>(180) / std::numbers::pi);
 }
 
 template<std::floating_point T>
 [[nodiscard]]
-T deg_to_rad(T deg)
+constexpr T deg_to_rad(T deg) noexcept
 {
     return deg * (std::numbers::pi / static_cast<T>(180));
 }
 
 [[nodiscard]]
-double normalize_angle(double ang);
+double normalize_angle(double ang) noexcept;
 
 [[nodiscard]]
-double shortest_angle_diff(double ang0, double ang1);
+double shortest_angle_diff(double ang0, double ang1) noexcept;
 } // namespace geng::math
 
 
 
 namespace geng::math
 {
-double normalize_angle(double ang)
+double normalize_angle(double ang) noexcept
 {
     const auto plus_minus_2pi_angle =  std::fmod(ang, 2 * std::numbers::pi);
 
@@ -42,7 +42,7 @@ double normalize_angle(double ang)
     return plus_minus_2pi_angle;
 }
 
-double shortest_angle_diff(double ang0, double ang1)
+double shortest_angle_diff(double ang0, double ang1) noexcept
 {
     const auto plus_minus_pi_angle = std::remainder(ang1 - ang0, 2 * std::numbers::pi);
     return plus_minus_pi_angle;

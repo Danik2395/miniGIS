@@ -13,25 +13,25 @@ import gengine.compare;
 export namespace geng::math
 {
 [[nodiscard]]
-double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected);
+double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected) noexcept;
 
 [[nodiscard]]
-double cross(geng::Vec2 vec1, geng::Vec2 vec2);
+constexpr double cross(geng::Vec2 vec1, geng::Vec2 vec2) noexcept;
 
 [[nodiscard]]
-bool is_degenerated(const geng::Segment& seg);
+bool is_degenerated(const geng::Segment& seg) noexcept;
 
 [[nodiscard]]
-double distance_euclidean(geng::Point p0, geng::Point p1);
+double distance_euclidean(geng::Point p0, geng::Point p1) noexcept;
 
 [[nodiscard]]
-double distance(geng::Point p, const geng::Segment& seg);
+double distance(geng::Point p, const geng::Segment& seg) noexcept;
 
 [[nodiscard]]
-double distance(geng::Point p, geng::Point seg_p0, geng::Point seg_p1);
+double distance(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 [[nodiscard]]
-double area(const geng::Polygon& poly);
+double area(const geng::Polygon& poly) noexcept;
 
 enum class [[nodiscard]] Orientation
 {
@@ -40,36 +40,36 @@ enum class [[nodiscard]] Orientation
     COLLINEAR
 };
 
-geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg);
+geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg) noexcept;
 
-geng::math::Orientation orientation(geng::Point p, geng::Point seg_p0, geng::Point seg_p1);
-
-[[nodiscard]]
-bool is_point_on_segment(geng::Point p, const geng::Segment& seg);
+geng::math::Orientation orientation(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 [[nodiscard]]
-bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1);
+bool is_point_on_segment(geng::Point p, const geng::Segment& seg) noexcept;
 
 [[nodiscard]]
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg);
+bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 [[nodiscard]]
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1);
+std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept;
+
+[[nodiscard]]
+std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 using SegmentsIntersection = std::variant<std::monostate, geng::Point, geng::Segment>;
 
 [[nodiscard]]
-geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const geng::Segment& seg2);
+geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const geng::Segment& seg2) noexcept;
 
 [[nodiscard]]
-bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2);
+bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2) noexcept;
 } // namespace geng::math
 
 
 
 namespace geng::math
 {
-double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected)
+double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected) noexcept
 {
     assert(!(geng::is_zero(vec_projecting.x) && geng::is_zero(vec_projecting.y)) &&
            "proj_coeff: vec_projecting must be non-zero; guarantee on call side");
@@ -77,24 +77,24 @@ double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected)
     return (vec_projecting * vec_projected) / (vec_projecting * vec_projecting);
 }
 
-double cross(geng::Vec2 vec1, geng::Vec2 vec2)
+constexpr double cross(geng::Vec2 vec1, geng::Vec2 vec2) noexcept
 {
     return vec1.x * vec2.y - vec2.x * vec1.y;
 }
 
-bool is_degenerated(const geng::Segment& seg)
+bool is_degenerated(const geng::Segment& seg) noexcept
 {
     return seg.p0 == seg.p1;
 }
 
-double distance_euclidean(geng::Point p0, geng::Point p1)
+double distance_euclidean(geng::Point p0, geng::Point p1) noexcept
 {
     const auto dx = p0.x - p1.x;
     const auto dy = p0.y - p1.y;
     return std::sqrt(dx * dx + dy * dy);
 }
 
-double distance(geng::Point p, const geng::Segment& seg)
+double distance(geng::Point p, const geng::Segment& seg) noexcept
 {
     if (geng::math::is_degenerated(seg))
     {
@@ -119,12 +119,12 @@ double distance(geng::Point p, const geng::Segment& seg)
     return geng::math::distance_euclidean(p, p_projection_on_segment);
 }
 
-double distance(geng::Point p, geng::Point seg_p0, geng::Point seg_p1)
+double distance(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
 {
     return geng::math::distance(p, {seg_p0, seg_p1});
 }
 
-double area(const geng::Polygon& poly)
+double area(const geng::Polygon& poly) noexcept
 {
     namespace views  = std::views;
     namespace ranges = std::ranges;
@@ -152,7 +152,7 @@ double area(const geng::Polygon& poly)
     return std::abs(result_area / 2);
 }
 
-geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg)
+geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg) noexcept
 {
     using Orient = geng::math::Orientation;
 
@@ -166,12 +166,12 @@ geng::math::Orientation orientation(geng::Point p, const geng::Segment& seg)
     return Orientation::RIGHT;
 }
 
-geng::math::Orientation orientation(geng::Point p, geng::Point seg_p0, geng::Point seg_p1)
+geng::math::Orientation orientation(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
 {
     return geng::math::orientation(p, {seg_p0, seg_p1});
 }
 
-bool is_point_on_segment(geng::Point p, const geng::Segment& seg)
+bool is_point_on_segment(geng::Point p, const geng::Segment& seg) noexcept
 {
     using Orient = geng::math::Orientation;
 
@@ -193,24 +193,24 @@ bool is_point_on_segment(geng::Point p, const geng::Segment& seg)
     return geng::is_within(proj_coeff_on_guiding, 0.0, 1.0);
 }
 
-bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1)
+bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
 {
     return geng::math::is_point_on_segment(p, {seg_p0, seg_p1});
 }
 
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg)
+std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept
 {
     if (p == seg.p0) return {true, {seg.p0}};
     if (p == seg.p1) return {true, {seg.p1}};
     return {false, {}};
 }
 
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1)
+std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
 {
     return geng::math::is_point_end_of_segment(p, {seg_p0, seg_p1});
 }
 
-geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const geng::Segment& seg2)
+geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const geng::Segment& seg2) noexcept
 {
     const auto is_seg1_degenerated = geng::math::is_degenerated(seg1);
     const auto is_seg2_degenerated = geng::math::is_degenerated(seg2);
@@ -285,7 +285,7 @@ geng::math::SegmentsIntersection intersection(const geng::Segment& seg1, const g
     return geng::Segment(intersection_point_begin, intersection_point_end);
 }
 
-bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2)
+bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2) noexcept
 {
     return !std::holds_alternative<std::monostate>(geng::math::intersection(seg1, seg2));
 }
