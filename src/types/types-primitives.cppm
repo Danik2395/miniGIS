@@ -67,6 +67,8 @@ struct Point
     Point operator+(geng::Vec2 vec) const;
 
     Point operator-(geng::Vec2 vec) const;
+
+    geng::Vec2 to_Vec2() const;
 };
 
 struct Segment
@@ -177,6 +179,11 @@ public:
     Vec2 rotate(double radians) const
     {
         return {x * std::cos(radians) - y * std::sin(radians), x * std::sin(radians) + y * std::cos(radians)};
+    }
+
+    geng::Point to_Point() const
+    {
+        return {x, y};
     }
 };
 
@@ -381,5 +388,10 @@ inline geng::Point geng::Point::operator+(geng::Vec2 vec) const
 inline geng::Point geng::Point::operator-(geng::Vec2 vec) const
 {
     return {this->x - vec.x, this->y - vec.y};
+}
+
+inline geng::Vec2 geng::Point::to_Vec2() const
+{
+    return {this->x, this->y};
 }
 } // namespace geng

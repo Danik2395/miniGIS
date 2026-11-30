@@ -34,7 +34,7 @@ void pan(geng::Doc& doc, double dx, double dy)
 
 void keep_screen_point_anchored_after_transformation(geng::Camera& camera, geng::Point screen_anchor, double scale_delta, double angle_delta)
 {
-    const geng::Vec2 vec_screen_anchor = geng::Vec2(screen_anchor.x, screen_anchor.y);
+    const geng::Vec2 vec_screen_anchor = screen_anchor.to_Vec2();
     const geng::Vec2 vec_screen_anchor_in_world = vec_screen_anchor + camera.vec_offset;
 
     const geng::Vec2 transformed_vec_screen_anchor_in_world = vec_screen_anchor_in_world.rotate(angle_delta) * scale_delta - vec_screen_anchor;
