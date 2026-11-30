@@ -1,5 +1,6 @@
 module;
 #include <vector>
+#include <optional>
 #include <gtest/gtest.h>
 export module geotest:math_predicates;
 import :table;
@@ -131,10 +132,9 @@ TEST(math_Predicates, IsPointEndOfSegmentReturnTrueOnLeftEnd)
     const auto seg_p1 = geng::Point{5.0, 7.0};
     const auto seg = geng::Segment{seg_p0, seg_p1};
 
-    const auto result_is_end_point = geng::math::is_point_end_of_segment(seg_p0, seg);
+    const auto result_end_point = geng::math::is_point_end_of_segment(seg_p0, seg);
 
-    EXPECT_TRUE(result_is_end_point.first);
-    EXPECT_EQ(result_is_end_point.second, seg_p0);
+    EXPECT_EQ(result_end_point.value(), seg_p0);
 }
 
 TEST(math_Predicates, IsPointEndOfSegmentReturnTrueOnRightEnd)
@@ -143,10 +143,9 @@ TEST(math_Predicates, IsPointEndOfSegmentReturnTrueOnRightEnd)
     const auto seg_p1 = geng::Point{5.0, 7.0};
     const auto seg = geng::Segment{seg_p0, seg_p1};
 
-    const auto result_is_end_point = geng::math::is_point_end_of_segment(seg_p1, seg);
+    const auto result_end_point = geng::math::is_point_end_of_segment(seg_p1, seg);
 
-    EXPECT_TRUE(result_is_end_point.first);
-    EXPECT_EQ(result_is_end_point.second, seg_p1);
+    EXPECT_EQ(result_end_point.value(), seg_p1);
 }
 
 TEST(math_Predicates, IsPointEndOfSegmentReturnFalse)
@@ -158,6 +157,5 @@ TEST(math_Predicates, IsPointEndOfSegmentReturnFalse)
 
     const auto result_is_end_point = geng::math::is_point_end_of_segment(p_not_on_seg, seg);
 
-    EXPECT_FALSE(result_is_end_point.first);
-    EXPECT_EQ(result_is_end_point.second, geng::Point());
+    EXPECT_EQ(result_is_end_point, std::nullopt);
 }

@@ -3,7 +3,7 @@ module;
 #include <cassert>
 #include <ranges>
 #include <algorithm>
-#include <utility>
+#include <optional>
 #include <variant>
 export module gengine.math;
 export import gengine.math.angles;
@@ -51,10 +51,10 @@ bool is_point_on_segment(geng::Point p, const geng::Segment& seg) noexcept;
 bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 [[nodiscard]]
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept;
+std::optional<geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept;
 
 [[nodiscard]]
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
+std::optional<geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept;
 
 using SegmentsIntersection = std::variant<std::monostate, geng::Point, geng::Segment>;
 
@@ -198,14 +198,14 @@ bool is_point_on_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) 
     return geng::math::is_point_on_segment(p, {seg_p0, seg_p1});
 }
 
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept
+std::optional<geng::Point> is_point_end_of_segment(geng::Point p, const geng::Segment& seg) noexcept
 {
-    if (p == seg.p0) return {true, {seg.p0}};
-    if (p == seg.p1) return {true, {seg.p1}};
-    return {false, {}};
+    if (p == seg.p0) return std::make_optional(seg.p0);
+    if (p == seg.p1) return std::make_optional(seg.p1);
+    return std::nullopt;
 }
 
-std::pair<bool, geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
+std::optional<geng::Point> is_point_end_of_segment(geng::Point p, geng::Point seg_p0, geng::Point seg_p1) noexcept
 {
     return geng::math::is_point_end_of_segment(p, {seg_p0, seg_p1});
 }
