@@ -66,7 +66,7 @@ void zoom_by(geng::Doc& doc, double factor)
 
 void zoom_to(geng::Doc& doc, double factor)
 {
-    assert(factor > 0 && "zoom_do: factor must be above zero.");
+    assert(factor > 0 && "zoom_to: factor must be above zero.");
 
     const auto& camera = doc.reg().ctx().get<geng::Camera>();
 
