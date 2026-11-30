@@ -2,6 +2,7 @@ module;
 #include <array>
 #include <algorithm>
 #include <cmath>
+#include <utility>
 #include <gtest/gtest.h>
 export module geotest:types_point;
 import gengine.types;

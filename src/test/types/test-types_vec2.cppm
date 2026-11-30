@@ -1,5 +1,6 @@
 module;
 #include <cmath>
+#include <utility>
 #include <gtest/gtest.h>
 export module geotest:types_vec2;
 import gengine.types;
