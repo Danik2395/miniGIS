@@ -3,3 +3,4 @@ build/
 Testing/
 .mimocode/
 docs/.draft/ai
+doxygen_out/
