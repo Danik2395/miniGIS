@@ -9,6 +9,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(entt)
 
 target_sources(miniGIS_core PUBLIC FILE_SET CXX_MODULES FILES
+    src/gengine.cppm
     src/types/types.cppm
     src/types/types-primitives.cppm
     src/types/types-precision.cppm

@@ -10,8 +10,7 @@
 #include <variant>
 #include <ranges>
 #include "gcanvas.h"
-import gengine.types.render;
-import gengine.types.primitives;
+import gengine;
 
 struct UnitDeductor
 {

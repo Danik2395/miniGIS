@@ -9,11 +9,7 @@
 #include "entt/entt.hpp"
 #include "ui_gappwindow.h"
 import ui.inputhandle;
-import gengine.looprunner;
-import gengine.types.precision;
-import gengine.serialization;
-import gengine.input;
-import gengine.doc;
+import gengine;
 
 GAppWindow::GAppWindow(QMainWindow* parent)
     : QMainWindow(parent)
