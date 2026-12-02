@@ -37,7 +37,7 @@ using Geometry = std::variant<geng::Point,
 
 
 
-namespace geng
+export namespace geng
 {
 struct Point
 {

@@ -20,11 +20,6 @@ bool is_equal(double val1, double val2) noexcept;
 bool is_within(double val, double min, double max) noexcept;
 } // namespace geng
 
-export namespace geng::compare
-{
-class [[nodiscard]] CacheQuantizePrecision;
-} // namespace geng::compare
-
 
 
 /// @cond
@@ -60,7 +55,7 @@ bool is_within(double val, double min, double max) noexcept
 } // namespace geng
 /// @endcond
 
-namespace geng::compare
+export namespace geng::compare
 {
 class CacheQuantizePrecision
 {

@@ -6,18 +6,7 @@ import gengine.types.primitives;
 
 export namespace geng
 {
-struct [[nodiscard]] Color;
-
-struct [[nodiscard]] Style;
-
-struct [[nodiscard]] RenderUnit;
-} // namespace geng
-
-
-
-namespace geng
-{
-struct Color
+struct [[nodiscard]] Color
 {
     uint8_t r = 0;
     uint8_t g = 0;
@@ -42,14 +31,14 @@ struct Color
     }
 };
 
-struct Style
+struct [[nodiscard]] Style
 {
     geng::Color main_color;
     geng::Color fill_color;
     float thickness = 0;
 };
 
-struct RenderUnit
+struct [[nodiscard]] RenderUnit
 {
     geng::Geometry geometry;
     geng::Style style;
