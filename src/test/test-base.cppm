@@ -23,7 +23,7 @@ protected:
         auto clean_reg = build_clean_registry();
 
         auto clean_doc_id = app.add_doc(std::move(clean_reg));
-        app.set_current_doc_id(clean_doc_id);
+        app.set_current_doc(clean_doc_id);
     }
 
     void TearDown() override

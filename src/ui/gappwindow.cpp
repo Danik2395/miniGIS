@@ -41,7 +41,7 @@ void GAppWindow::open_file(const std::filesystem::path& path)
 
     auto current_doc_id = app->add_doc(std::move(new_file_reg));
 
-    app->set_current_doc_id(current_doc_id);
+    app->set_current_doc(current_doc_id);
 }
 
 void GAppWindow::update_canvas()

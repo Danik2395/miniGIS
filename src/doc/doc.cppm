@@ -69,6 +69,7 @@ public:
     AppState& operator=(const AppState&) = delete;
     AppState& operator=(AppState&&)      = delete;
 
+    [[nodiscard]]
     geng::IdDoc add_doc(entt::registry reg)
     {
         documents_registers.emplace(++last_add_doc_id, std::move(reg));
@@ -94,7 +95,7 @@ public:
         set_current_doc_docIdGuard();
     }
 
-    void set_current_doc_id(geng::IdDoc id)
+    void set_current_doc(geng::IdDoc id)
     {
         check_document_valid(id);
 

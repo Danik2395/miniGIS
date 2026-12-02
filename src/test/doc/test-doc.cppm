@@ -25,7 +25,7 @@ protected:
     void expect_debug_death_on_doc_access(const char* assert_find_regex)
     {
         EXPECT_DEBUG_DEATH(app.remove_doc(unreachable_id_aka_not_valid), assert_find_regex);
-        EXPECT_DEBUG_DEATH(app.set_current_doc_id(unreachable_id_aka_not_valid), assert_find_regex);
+        EXPECT_DEBUG_DEATH(app.set_current_doc(unreachable_id_aka_not_valid), assert_find_regex);
         EXPECT_DEBUG_DEATH(std::ignore = app.get_doc(unreachable_id_aka_not_valid), assert_find_regex);
     }
 };
@@ -58,7 +58,7 @@ TEST_F(doc_AppState, RemoveDocOfNonCurrentDocDoesNotAffectCerrntDoc)
     const auto doc_id1 = add_test_doc();
     const auto doc_id2 = add_test_doc();
 
-    app.set_current_doc_id(doc_id1);
+    app.set_current_doc(doc_id1);
 
     app.remove_doc(doc_id2);
 
@@ -71,7 +71,7 @@ TEST_F(doc_AppState, RemoveDocOfCurrentDocSetCurrentDocToGuardValue)
 {
     const auto id_test_doc = add_test_doc();
 
-    app.set_current_doc_id(id_test_doc);
+    app.set_current_doc(id_test_doc);
 
     app.remove_doc(id_test_doc);
 
@@ -83,7 +83,7 @@ TEST_F(doc_AppState, RemoveDocOfCurrentDocSetCurrentDocToGuardValue)
 TEST_F(doc_AppState, AfterWorkAppNoAnyDocumentAssert)
 {
     const auto id_test_doc = add_test_doc();
-    app.set_current_doc_id(id_test_doc);
+    app.set_current_doc(id_test_doc);
     app.remove_doc(id_test_doc);
 
     expect_debug_death_on_doc_access("No any doc");
@@ -97,7 +97,7 @@ TEST_F(doc_AppState, EmptyAppNoAnyDocumentAssert)
 TEST_F(doc_AppState, NoSuchDocumentAssert)
 {
     const auto id_test_doc = add_test_doc();
-    app.set_current_doc_id(id_test_doc);
+    app.set_current_doc(id_test_doc);
 
     expect_debug_death_on_doc_access("No such doc");
 }
@@ -125,7 +125,7 @@ TEST_F(doc_AppState, DocObjectChangeQuantizePrecitionFromPassedRegistry)
     const auto values_equality_on_default_precision_after_doc_added = geng::is_equal(v1, v2);
     EXPECT_FALSE(values_equality_on_default_precision_after_doc_added);
 
-    app.set_current_doc_id(id_test_doc);
+    app.set_current_doc(id_test_doc);
     const bool values_equality_with_current_doc_set = geng::is_equal(v1, v2);
     EXPECT_FALSE(values_equality_with_current_doc_set);
 
