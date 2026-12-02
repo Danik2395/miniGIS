@@ -18,6 +18,7 @@ geng::Matrix3 get_transform_matrix(const geng::Doc& doc);
 
 
 
+/// @cond
 namespace geng::camera
 {
 constexpr geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p) noexcept
@@ -99,3 +100,4 @@ geng::Matrix3 get_transform_matrix(const geng::Doc& doc)
     return viewport_matrix * translation_matrix;
 }
 } // namespace geng::camera
+/// @endcond

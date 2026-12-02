@@ -27,6 +27,7 @@ class [[nodiscard]] CacheQuantizePrecision;
 
 
 
+/// @cond
 namespace geng
 {
 thread_local geng::QuantizePrecision quantize_precision = {1e-9, 1e+9};
@@ -57,6 +58,7 @@ bool is_within(double val, double min, double max) noexcept
     return qmin <= qval && qval <= qmax;
 }
 } // namespace geng
+/// @endcond
 
 namespace geng::compare
 {

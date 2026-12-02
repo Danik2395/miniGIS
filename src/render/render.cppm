@@ -14,6 +14,7 @@ std::vector<geng::RenderUnit> query_draw_sequence(const geng::Doc& doc);
 
 
 
+/// @cond
 namespace geng::render
 {
 geng::RenderUnit create_render_unit(auto&& group)
@@ -44,3 +45,4 @@ std::vector<geng::RenderUnit> query_draw_sequence(const geng::Doc& doc)
     return draw_sequence;
 }
 } // namespace geng::render
+/// @endcond

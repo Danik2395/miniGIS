@@ -378,6 +378,7 @@ private:
 };
 } // namespace geng
 
+/// @cond
 namespace geng
 {
 inline constexpr geng::Point geng::Point::operator+(geng::Vec2 vec) const noexcept
@@ -395,3 +396,4 @@ inline constexpr geng::Vec2 geng::Point::to_Vec2() const noexcept
     return {this->x, this->y};
 }
 } // namespace geng
+/// @endcond

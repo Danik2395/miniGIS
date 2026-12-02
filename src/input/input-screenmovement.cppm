@@ -23,6 +23,7 @@ void rotate_to(geng::Doc& doc, double radians);
 
 
 
+/// @cond
 namespace geng::input
 {
 void pan(geng::Doc& doc, double dx, double dy)
@@ -93,3 +94,4 @@ void rotate_to(geng::Doc& doc, double radians)
     geng::input::rotate_by(doc, angle_delta);
 }
 } // namespace geng::input
+/// @endcond

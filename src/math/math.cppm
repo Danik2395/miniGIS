@@ -67,6 +67,7 @@ bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2) noexcept
 
 
 
+/// @cond
 namespace geng::math
 {
 double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected) noexcept
@@ -290,3 +291,4 @@ bool is_intersect(const geng::Segment& seg1, const geng::Segment& seg2) noexcept
     return !std::holds_alternative<std::monostate>(geng::math::intersection(seg1, seg2));
 }
 } // namespace geng::math
+/// @endcond

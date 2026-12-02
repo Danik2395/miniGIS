@@ -14,6 +14,7 @@ entt::registry reg_from_file(const std::filesystem::path& path);
 
 
 
+/// @cond
 namespace hardcode
 {
 auto get_start_to_end_axis_coordinates()
@@ -147,9 +148,11 @@ void create_test_objects(entt::registry& reg)
     create_poly_grid(reg);
 }
 } // namespace hardcode
+/// @endcond
 
 
 
+/// @cond
 namespace geng::serial
 {
 void emplace_context_variables(entt::registry& reg)
@@ -180,3 +183,4 @@ entt::registry reg_from_file(const std::filesystem::path& path)
     return registry;
 }
 } // namespace geng::serial
+/// @endcond

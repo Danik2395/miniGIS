@@ -10,6 +10,7 @@ bool is_zero(geng::Vec2 vec);
 
 
 
+/// @cond
 namespace geng
 {
 bool is_zero(geng::Vec2 vec)
@@ -17,3 +18,4 @@ bool is_zero(geng::Vec2 vec)
     return geng::is_zero(vec.length());
 }
 } // namespace geng
+/// @endcond

@@ -15,6 +15,7 @@ void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons);
 
 
 
+/// @cond
 namespace geng::input
 {
 void update_viewport(geng::Doc& doc, double vh, double vw)
@@ -56,3 +57,4 @@ void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons)
     geng::input::update_camera_on_mouse_move(doc);
 }
 } // namespace geng::input
+/// @endcond

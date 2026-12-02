@@ -31,6 +31,7 @@ double shortest_angle_diff(double ang0, double ang1) noexcept;
 
 
 
+/// @cond
 namespace geng::math
 {
 double normalize_angle(double ang) noexcept
@@ -48,3 +49,4 @@ double shortest_angle_diff(double ang0, double ang1) noexcept
     return plus_minus_pi_angle;
 }
 } // namespace geng::math
+/// @endcond

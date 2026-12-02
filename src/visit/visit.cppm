@@ -7,6 +7,7 @@ module;
 export module gengine.visit;
 import gengine.types.primitives;
 
+/// @cond
 namespace geng::visit
 {
 template<typename Fn, typename PointT>
@@ -41,6 +42,7 @@ struct ForEachPVisiter
     }
 };
 } // namespace geng::visit
+/// @endcond
 
 
 

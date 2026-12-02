@@ -15,6 +15,7 @@ std::vector<geng::RenderUnit> run_frame(const geng::Doc& doc);
 
 
 
+/// @cond
 namespace geng::looprunner
 {
 std::vector<geng::RenderUnit> run_frame(const geng::Doc& doc)
@@ -32,3 +33,4 @@ std::vector<geng::RenderUnit> run_frame(const geng::Doc& doc)
     return render_sequence;
 }
 } // namespace geng::looprunner
+/// @endcond
