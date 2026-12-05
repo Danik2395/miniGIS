@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,10 +23,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Doxygen and Graphviz
+      - name: Install Graphviz and Doxygen 1.18.0
         run: |
           sudo apt-get update
-          sudo apt-get install -y doxygen graphviz
+          sudo apt-get install -y graphviz
+          wget -q https://doxygen.nl
+          tar -xzf doxygen-1.18.0.linux.bin.tar.gz
+          sudo cp doxygen-1.18.0/bin/* /usr/local/bin/
+          doxygen --version
 
       - name: Generate documentation
         run: cd docs && doxygen Doxyfile
