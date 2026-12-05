@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 470" width="500" height="470">
+  <defs>
+    <marker id="arrow-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000" />
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#777" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d32f2f" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1976d2" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5c00" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#99ff20" />
+    </marker>
+    <marker id="arrow-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b87333" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2" />
+    </marker>
+  </defs>
+
+  <!-- World -->
+  <g transform="translate(50, 350)" stroke="#000" stroke-width="1.5">
+    <line x1="0" y1="0" x2="400" y2="0" marker-end="url(#arrow-black)" />
+    <line x1="0" y1="0" x2="0" y2="-300" marker-end="url(#arrow-black)" />
+    <text x="405" y="15" stroke="none" font-family="sans-serif" font-size="14">x</text>
+    <text x="-15" y="-305" stroke="none" font-family="sans-serif" font-size="14">y</text>
+  </g>
+
+  <!-- Client frame: origin is the top-left corner of the viewport, y points down -->
+  <g transform="translate(330, 195)" stroke="#777" stroke-dasharray="4" stroke-width="1.5">
+    <line x1="0" y1="0" x2="40" y2="0" marker-end="url(#arrow-grey)" />
+    <line x1="0" y1="0" x2="0" y2="40" marker-end="url(#arrow-grey)" />
+    <text x="45" y="18" stroke="none" fill="#777" font-family="sans-serif" font-size="14">x</text>
+    <text x="-18" y="48" stroke="none" fill="#777" font-family="sans-serif" font-size="14">y</text>
+  </g>
+  <!-- Client anchor: from the top-left corner, y counts down -->
+  <line x1="330" y1="195" x2="415" y2="215" stroke="#777" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow-grey)" />
+  <text x="419" y="211" fill="#777" font-family="sans-serif" font-size="8">Client Anchor</text>
+
+  <!-- Screen frame: origin is the bottom-left corner of the viewport, y points up -->
+  <g transform="translate(330, 305)" stroke="#1976d2" stroke-width="1.5">
+    <line x1="0" y1="0" x2="40" y2="0"  marker-end="url(#arrow-blue)" />
+    <line x1="0" y1="0" x2="0" y2="-40" marker-end="url(#arrow-blue)" />
+    <text x="45" y="18" stroke="none" fill="#1976d2" font-family="sans-serif" font-size="14">x</text>
+    <text x="-18" y="-45" stroke="none" fill="#1976d2" font-family="sans-serif" font-size="14">y</text>
+  </g>
+  <!-- Screen anchor: from the bottom-left corner, y counts up -->
+  <line x1="330" y1="305" x2="415" y2="215" stroke="#1976d2" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <text x="419" y="231" fill="#1976d2" font-family="sans-serif" font-size="8">Screen Anchor</text>
+
+  <!-- Offset -->
+  <line x1="50" y1="350" x2="330" y2="305" stroke="#000" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow-black)" />
+
+  <!-- World offset -->
+  <line x1="50" y1="350" x2="415" y2="215" stroke="#ff5c00" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <g transform="translate(50,350) rotate(-25) scale(0.8) translate(-50,-350)">
+      <!-- Client Transformed -->
+      <g transform="translate(330, 195)" stroke="#777" stroke-dasharray="4" stroke-width="1.5">
+        <line x1="0" y1="0" x2="40" y2="0" marker-end="url(#arrow-grey)" />
+        <line x1="0" y1="0" x2="0" y2="40" marker-end="url(#arrow-grey)" />
+        <text x="45" y="18" stroke="none" fill="#777" font-family="sans-serif" font-size="14">x</text>
+        <text x="-18" y="48" stroke="none" fill="#777" font-family="sans-serif" font-size="14">y</text>
+      </g>
+      <!-- Client Anchor Transformed -->
+      <line x1="330" y1="195" x2="415" y2="215" stroke="#777" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow-grey)" />
+
+      <!-- Screen Transformed -->
+      <g transform="translate(330, 305)" stroke="#1976d2" stroke-width="1.5">
+        <line x1="0" y1="0" x2="40" y2="0"  marker-end="url(#arrow-blue)" />
+        <line x1="0" y1="0" x2="0" y2="-40" marker-end="url(#arrow-blue)" />
+        <text x="45" y="18" stroke="none" fill="#1976d2" font-family="sans-serif" font-size="14">x</text>
+        <text x="-18" y="-45" stroke="none" fill="#1976d2" font-family="sans-serif" font-size="14">y</text>
+      </g>
+      <!-- Screen Anchor Transformed -->
+      <line x1="330" y1="305" x2="415" y2="215" stroke="#1976d2" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+      <!-- World offset Transformed -->
+      <line x1="50" y1="350" x2="415" y2="215" stroke="#99ff20" stroke-width="2" marker-end="url(#arrow-green)" />
+
+      <!-- Offset Transformed -->
+      <line x1="50" y1="350" x2="330" y2="305" stroke="#b87333" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow-copper)" />
+  </g>
+
+  <!-- World offset difference -->
+  <line x1="415" y1="215" x2="269.0" y2="128.7" stroke="#7b1fa2" stroke-width="2" marker-end="url(#arrow-purple)" />
+
+  <!-- Legend -->
+  <g font-family="sans-serif" font-size="12" stroke-width="2">
+    <line x1="60" y1="390" x2="84" y2="390" stroke="#000" stroke-dasharray="4" />
+    <text x="92" y="394" fill="#000">offset</text>
+
+    <line x1="60" y1="406" x2="84" y2="406" stroke="#b87333" stroke-dasharray="4" />
+    <text x="92" y="410" fill="#000">new offset</text>
+
+    <line x1="60" y1="422" x2="84" y2="422" stroke="#ff5c00" />
+    <text x="92" y="426" fill="#000">world anchor</text>
+
+    <line x1="60" y1="438" x2="84" y2="438" stroke="#99ff20" />
+    <text x="92" y="442" fill="#000">new world anchor</text>
+
+    <line x1="60" y1="454" x2="84" y2="454" stroke="#7b1fa2" />
+    <text x="92" y="458" fill="#000">world anchor difference</text>
+  </g>
+</svg>
