@@ -55,3 +55,6 @@ cov mod:
         --include-filename-regex='src/{{mod}}/'
 
 cov-all: (cov '.*')
+
+docs:
+    @cd docs && doxygen Doxyfile
