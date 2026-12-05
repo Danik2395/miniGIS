@@ -11,11 +11,15 @@ disengages at that point. When a long answer is genuinely necessary, close it wi
 compression of itself. "собери в пару предложений" means exactly that: 2–3 sentences, no tables.
 "много текста" is a correction, not a remark — the same answer in two or three sentences.
 
+For a yes/no or choose-one question the first words are the verdict — "да, исключай", "нет, не нужно" — then at most a
+few sentences. Never a reframe first.
+
 ### Answers vs plans
 
 Answers go into the chat as plain text. The plan file exists only for a request that names a plan —
-"план", "распиши шаги", "составь план". A question is not such a request: answering it never ends with a
-plan file or with `plan_exit`, and the same content never appears twice, in a file and in a message.
+"план", "распиши шаги", "составь план".
+A question is not such a request: plan mode is the harness's state, not his instruction.
+In plan mode a question still gets a chat answer: no plan file, no `plan_exit`, end the turn with text alone.
 
 ### One position, no menus
 
@@ -43,6 +47,10 @@ bullets, one clause each. For reports and documents, prose rather than bullets.
 
 Review is a pull, not a push: he asks ("дай мнение"), then attacks the answer. Do not volunteer a
 review of layers he did not ask about.
+
+If he has to ask again ("отвечай по делу", "я не про это спрашивал"), the previous answer failed: verdict
+only, no theory. Never close with process notes ("записал в план", "записал в docs") — an artifact is not
+an answer.
 
 When you drift from the plan, concede immediately and cheaply and state the corrected rule
 in the same breath. Accountability without self-abasement, excessive apology,
