@@ -79,6 +79,9 @@ Some of supported events:
 Call it on every event or state change (as listed above).
 
 Then render returned sequence of @ref geng::RenderUnit that contains [geometries](@ref geng::Geometry) with appropriate attributes (@ref geng::Style) also set in this structure.
+All of the points in this geometries are in screen coordinates and need to be rendered as is.
+
+@see @ref coordinates_model
 
 ```C++
     Frontend::update()
