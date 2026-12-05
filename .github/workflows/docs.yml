@@ -12,21 +12,22 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
-      - name: Install Doxygen and Graphviz
+      - name: Install Doxygen
         run: |
-          sudo apt-get update
-          sudo apt-get install -y doxygen graphviz
+          url="https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz"
+          curl -fsSL -o /tmp/doxygen.tar.gz "$url"
+          mkdir -p "$HOME/doxygen-dist"
+          tar -xzf /tmp/doxygen.tar.gz -C "$HOME/doxygen-dist" --strip-components=1
+          echo "$HOME/doxygen-dist/bin" >> "$GITHUB_PATH"
 
       - name: Generate documentation
         run: cd docs && doxygen Doxyfile
@@ -40,7 +41,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - name: Deploy to GitHub Pages
