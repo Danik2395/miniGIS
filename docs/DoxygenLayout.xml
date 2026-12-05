@@ -5,7 +5,8 @@
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="usergroup" visible="yes" title="Desing">
-        <tab type="usergroup" visible="yes" url="@ref api_guide" title="API Guide"/>
+        <tab type="user" visible="yes" url="@ref api_guide" title="API Guide"/>
+        <tab type="user" visible="yes" url="@ref coordinates_model" title="Coordinates Model"/>
     </tab>
     <tab type="usergroup" visible="yes" url="@ref adr" title="Architectural Decisions"/>
     <tab type="topics" visible="yes" title="" intro=""/>
