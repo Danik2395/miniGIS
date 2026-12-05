@@ -1,3 +1,9 @@
+/*!
+    @brief
+    Provides render sequence for the layer of geometries.
+
+    @see geng::looprunner::run_frame()
+ */
 module;
 #include <ranges>
 #include <vector>

@@ -32,7 +32,7 @@ struct [[nodiscard]] Matrix3;
 
 using Geometry = std::variant<geng::Point,
                               geng::LineString,
-                              geng::Polygon>;
+                              geng::Polygon>; ///< WKT geometries supported by engine.
 } // namespace geng
 
 

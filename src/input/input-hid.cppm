@@ -8,8 +8,25 @@ import gengine.doc;
 
 export namespace geng::input
 {
+/*!
+    @param vh, vw
+    Render viewport height and width in DIPs
+ */
 void update_viewport(geng::Doc& doc, double vh, double vw);
 
+/*!
+    @note
+    Applies panning with mouse if config flag set.
+
+    @param pos
+    Mouse position in client coordinates in DIPs.<br>
+    Converted to screen when set to @ref geng::Camera.
+
+    @param buttons
+    Mouse buttons state
+
+    @see @ref coordinates_model
+ */
 void update_mouse(geng::Doc& doc, geng::Point pos, geng::MouseButtons buttons);
 } // namespace geng::input
 

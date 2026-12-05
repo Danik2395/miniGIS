@@ -7,6 +7,9 @@ import gengine.types.precision;
 
 export namespace geng
 {
+/*!
+    @see @ref adr_001
+ */
 [[nodiscard]]
 int64_t quantize(double val) noexcept;
 

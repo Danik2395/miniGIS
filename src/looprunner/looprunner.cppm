@@ -1,3 +1,7 @@
+/*!
+    @brief
+    Defines function for assembling the frame.
+ */
 module;
 #include <vector>
 #include <algorithm>
@@ -10,6 +14,12 @@ import gengine.camera;
 
 export namespace geng::looprunner
 {
+/*!
+    @return All points of [geometries](@ref geng::Geometry) in @ref geng::RenderUnit
+    are in screen coordinates and meant to be drawn as is.<br>
+
+    @see @ref coordinates_model
+ */
 std::vector<geng::RenderUnit> run_frame(const geng::Doc& doc);
 } // namespace geng::looprunner
 

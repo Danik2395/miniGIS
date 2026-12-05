@@ -1,3 +1,10 @@
+/*!
+    @brief
+    Unifying operations with angles.
+
+    Angles are in radians.<br>
+    Normalized angle = [0, 2π).
+ */
 module;
 #include <cmath>
 #include <numbers>
@@ -22,6 +29,11 @@ constexpr T deg_to_rad(T deg) noexcept
     return deg * (std::numbers::pi / static_cast<T>(180));
 }
 
+/*!
+    @note
+    If `ang` is near negative zero (e.g. 1e-16) condition for negative angle would pass<br>
+    and 2π + ang would be returned.
+ */
 [[nodiscard]]
 double normalize_angle(double ang) noexcept;
 

@@ -1,3 +1,14 @@
+/*!
+    @brief
+    Math pure functions.
+
+    All the functions assume planar projected coordinates.<br>
+    All [geometry](@ref geng::Geometry) parameters must be WKT valid.<br>
+    Math functions do not check this.
+
+    Leading function is one that has parameter of type on what operation would be performed (e.g. geng::Segment seg).<br>
+    Accompanying function is one with parameters decomposed from leading function's parameter type (e.g. geng::Point p0, p1).
+ */
 module;
 #include <cmath>
 #include <cassert>
@@ -12,6 +23,10 @@ import gengine.compare;
 
 export namespace geng::math
 {
+/*!
+    @pre
+    `vec_projecting` must be non zero.
+ */
 [[nodiscard]]
 double proj_coeff(geng::Vec2 vec_projecting, geng::Vec2 vec_projected) noexcept;
 

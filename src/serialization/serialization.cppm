@@ -1,3 +1,7 @@
+/*!
+    @brief
+    File to [document](@ref geng::Doc) and [document](@ref geng::Doc) to file functions.
+ */
 module;
 #include <filesystem>
 #include <stdexcept>
@@ -81,7 +85,7 @@ void create_lines_grid(entt::registry& reg)
 void create_points_grid(entt::registry& reg)
 {
     auto get_point_style = []() {
-        return geng::Style(geng::Color::RGB(0xFF00FF), geng::Color(), 16.888f);
+        return geng::Style(geng::Color::RGB(0xFF00FF), geng::Color(), 8.888f);
     };
 
     auto coord_range = get_start_to_end_axis_coordinates();
@@ -141,11 +145,25 @@ void create_poly_grid(entt::registry& reg)
     }
 }
 
+void create_center_point(entt::registry& reg)
+{
+    const auto center_point = geng::Point{0.0, 0.0};
+
+    auto center_point_style = geng::Style{
+        .main_color = geng::Color::RGB(0xFF0000),
+        .fill_color = geng::Color::RGBA(0x0000000),
+        .thickness = 20.0f,
+    };
+
+    emplace_object(reg, std::move(center_point), center_point_style);
+}
+
 void create_test_objects(entt::registry& reg)
 {
     create_lines_grid(reg);
     create_points_grid(reg);
     create_poly_grid(reg);
+    create_center_point(reg);
 }
 } // namespace hardcode
 /// @endcond

@@ -1,3 +1,7 @@
+/*!
+    @brief
+    Defines concepts and functions to visit all points in @ref geng::Geometry.
+ */
 module;
 #include <concepts>
 #include <ranges>

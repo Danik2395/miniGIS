@@ -1,3 +1,7 @@
+/*!
+  @brief
+  Provides functions for translating points from system to system.
+ */
 module;
 #include <cmath>
 #include <entt/entt.hpp>
@@ -9,10 +13,33 @@ import gengine.doc;
 
 export namespace geng::camera
 {
+/*!
+    Meant to be used in a cycle, thus it's a pure function.
+
+    @param mtx
+    Matrix from @ref geng::camera::get_transform_matrix()
+ */
 constexpr geng::Point world_to_screen(const geng::Matrix3& mtx, geng::Point p) noexcept;
 
+/*!
+    @param mtx
+    Matrix from @ref geng::camera::get_transform_matrix()
+ */
 constexpr geng::Point screen_to_world(const geng::Matrix3& mtx, geng::Point p) noexcept;
 
+/*!
+    @return
+    The following matrices are applied (from top to bottom):<br>
+    Center - moves screen center to the world center<br>
+    Rotate - applies rotation<br>
+    Zoom - applies zoom<br>
+    Pan - applies panning<br>
+    Viewport - normalizes coordinates
+
+    Does not perform any operations on data. Just aggregates it into matrices.<br>
+
+    @see @ref coordinates_model
+ */
 geng::Matrix3 get_transform_matrix(const geng::Doc& doc);
 } // namespace geng::camera
 

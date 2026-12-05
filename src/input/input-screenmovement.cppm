@@ -10,15 +10,56 @@ import gengine.math.angles;
 
 export namespace geng::input
 {
+/*!
+    Moves camera by `dx` on the horizontal axis and by `dy` on the vertical axis.
+
+    @note
+    Panning with mouse is handled in @ref geng::input::update_mouse() automatically by the flag in config.
+
+    @param dx, dy
+    Offset in normalized coordinates in DIPs
+
+    @see @ref coordinates_model
+ */
 void pan(geng::Doc& doc, double dx, double dy);
 
+/*!
+    Zooms to cursor by factor.<br>
+    Multiplies existing [scale](@ref geng::Camera::scale) by factor.
+
+    @param factor
+    0.01 = 1% of zoom
+ */
 void zoom_by(geng::Doc& doc, double factor);
 
+/*!
+    Zooms to cursor to factor.<br>
+    Sets [scale](@ref geng::Camera::scale) to factor.
+
+    @param factor
+    0.01 = 1% of zoom
+ */
 void zoom_to(geng::Doc& doc, double factor);
 
-void rotate_by(geng::Doc& doc, double radians);
+/*!
+    Rotates about screen center.<br>
+    Adds radians to existing [angle](@ref geng::Camera::angle).
 
-void rotate_to(geng::Doc& doc, double radians);
+    @param ang
+    Angle in radians.<br>
+    \+ for left rotate<br>
+    \- for right rotate
+ */
+void rotate_by(geng::Doc& doc, double ang);
+
+/*!
+    Rotates about screen center.<br>
+    Sets existing [angle](@ref geng::Camera::angle) to ang.
+
+    @param ang
+    Angle in radians.
+ */
+void rotate_to(geng::Doc& doc, double ang);
 } // namespace geng::input
 
 
@@ -78,18 +119,18 @@ void zoom_to(geng::Doc& doc, double factor)
     geng::input::zoom_by(doc, scale_delta);
 }
 
-void rotate_by(geng::Doc& doc, double radians)
+void rotate_by(geng::Doc& doc, double ang)
 {
     const auto& viewport = doc.reg().ctx().get<geng::Viewport>();
 
-    geng::input::apply_anchor_transform(doc, {viewport.width / 2.0, viewport.height / 2.0}, 1.0, radians);
+    geng::input::apply_anchor_transform(doc, {viewport.width / 2.0, viewport.height / 2.0}, 1.0, ang);
 }
 
-void rotate_to(geng::Doc& doc, double radians)
+void rotate_to(geng::Doc& doc, double ang)
 {
     const auto& camera = doc.reg().ctx().get<geng::Camera>();
 
-    const auto angle_delta = radians - camera.angle;
+    const auto angle_delta = ang - camera.angle;
 
     geng::input::rotate_by(doc, angle_delta);
 }
