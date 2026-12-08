@@ -30,6 +30,8 @@ target_sources(miniGIS_core PUBLIC FILE_SET CXX_MODULES FILES
     src/input/input.cppm
     src/input/input-hid.cppm
     src/input/input-screenmovement.cppm
+    src/converter/converter.cppm
+    src/converter/converter-wkb.cppm
 )
 
 target_link_libraries(miniGIS_core PUBLIC EnTT::EnTT)
