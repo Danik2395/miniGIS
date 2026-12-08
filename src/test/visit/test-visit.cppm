@@ -27,12 +27,12 @@ TEST(visit_Visit, TransformLineString)
 TEST(visit_Visit, TransformPolygon)
 {
     geng::Geometry geom = geng::Polygon{
-        {{3.0, 3.8}, {5.3, 8.0}, {2.1, 6.4}},
-        {{{3.5, 4.2}, {4.1, 5.3}, {3.0, 5.7}}}
+        {{{3.0, 3.8}, {5.3, 8.0}, {2.1, 6.4}}},
+        {{{{3.5, 4.2}, {4.1, 5.3}, {3.0, 5.7}}}}
     };
     const auto expected_after_transform_poly = geng::Polygon{
-        {{6.0, 7.6}, {10.6, 16.0}, {4.2, 12.8}},
-        {{{7.0, 8.4}, {8.2, 10.6}, {6.0, 11.4}}}
+        {{{6.0, 7.6}, {10.6, 16.0}, {4.2, 12.8}}},
+        {{{{7.0, 8.4}, {8.2, 10.6}, {6.0, 11.4}}}}
     };
 
     geng::visit::for_each_point(geom, [](geng::Point& point){ point.x *= 2; point.y *= 2; });

@@ -109,7 +109,7 @@ void create_poly_grid(entt::registry& reg)
     auto get_poly = [](int x, int y) {
         geng::Polygon poly;
 
-        poly.outer = {
+        poly.outer.points = {
             {10.0 + x, 10.0 + y},
             {90.0 + x, 10.0 + y},
             {90.0 + x, 70.0 + y},
@@ -120,11 +120,13 @@ void create_poly_grid(entt::registry& reg)
 
         poly.inner = {
             {
-                {35.0 + x, 35.0 + y},
-                {35.0 + x, 65.0 + y},
-                {65.0 + x, 65.0 + y},
-                {65.0 + x, 35.0 + y},
-                {35.0 + x, 35.0 + y}
+                {
+                    {35.0 + x, 35.0 + y},
+                    {35.0 + x, 65.0 + y},
+                    {65.0 + x, 65.0 + y},
+                    {65.0 + x, 35.0 + y},
+                    {35.0 + x, 35.0 + y}
+                },
             }
         };
 

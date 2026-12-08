@@ -24,6 +24,8 @@ struct [[nodiscard]] Segment;
 
 struct [[nodiscard]] LineString;
 
+struct [[nodiscard]] LinearRing;
+
 struct [[nodiscard]] Polygon;
 
 struct [[nodiscard]] Vec2;
@@ -94,10 +96,29 @@ struct LineString
     }
 };
 
+struct LinearRing
+{
+    std::vector<geng::Point> points;
+
+    [[nodiscard]] constexpr size_t size() const noexcept { return points.size(); }
+    [[nodiscard]] constexpr bool empty() const noexcept { return points.empty(); }
+
+    [[nodiscard]] constexpr auto begin(this auto&& self) noexcept { return self.points.begin(); }
+    [[nodiscard]] constexpr auto end(this auto&& self) noexcept { return self.points.end(); }
+
+    constexpr auto& operator[](this auto&& self, size_t i) { return self.points[i]; }
+
+    [[nodiscard]]
+    bool operator==(const LinearRing& other_ring) const noexcept
+    {
+        return points == other_ring.points;
+    }
+};
+
 struct Polygon
 {
-    std::vector<geng::Point> outer;
-    std::vector<std::vector<geng::Point>> inner;
+    LinearRing outer;
+    std::vector<LinearRing> inner;
 
     [[nodiscard]]
     bool operator==(const Polygon& other_poly) const noexcept

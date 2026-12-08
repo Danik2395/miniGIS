@@ -6,14 +6,17 @@ import gengine.math;
 
 TEST(math_Area, PolygonWktCorrectWithoutInner)
 {
-    const auto poly_only_outer = geng::Polygon{{
-        {15.0, 5.0},
-        {15.0, 15.0},
-        {5.0, 15.0},
-        {5.0, 5.0},
-        {15.0, 5.0}
-    },
-        {}
+    const auto poly_only_outer = geng::Polygon{
+        {
+            {
+                {15.0, 5.0},
+                    {15.0, 15.0},
+                    {5.0, 15.0},
+                    {5.0, 5.0},
+                    {15.0, 5.0}
+            }
+        },
+            {{}}
     };
     const auto expected_area = 100.0;
 
@@ -26,21 +29,25 @@ TEST(math_Area, PolygonWktCorrectFullPoly)
 {
     const auto poly_full = geng::Polygon{
         {
-            {15.0, 5.0},
-            {15.0, 15.0},
-            {5.0, 15.0},
-            {5.0, 5.0},
-            {15.0, 5.0}
-        },
-        {
             {
-                {5.0, 5.0},
-                {5.0, 10.0},
-                {10.0, 10.0},
-                {10.0, 5.0},
-                {5.0, 5.0}
+                {15.0, 5.0},
+                    {15.0, 15.0},
+                    {5.0, 15.0},
+                    {5.0, 5.0},
+                    {15.0, 5.0}
             }
-        }
+        },
+            {
+                {
+                    {
+                        {5.0, 5.0},
+                        {5.0, 10.0},
+                        {10.0, 10.0},
+                        {10.0, 5.0},
+                        {5.0, 5.0}
+                    }
+                }
+            }
     };
     const auto expected_area = 75.0;
 
