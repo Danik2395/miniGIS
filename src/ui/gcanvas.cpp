@@ -17,6 +17,7 @@ struct UnitDeductor
     const geng::RenderUnit& unit;
     QPainter& painter;
 
+    void operator()(const geng::EmptyGeometry&) const;
     void operator()(const geng::Point&)      const;
     void operator()(const geng::LineString&) const;
     void operator()(const geng::Polygon&)    const;
@@ -61,6 +62,11 @@ void set_style(QPainter& painter, const geng::Style& style)
 {
     painter.setPen(QPen(to_QColor(style.main_color), style.thickness));
     painter.setBrush(QBrush(to_QColor(style.fill_color), Qt::SolidPattern));
+}
+
+void UnitDeductor::operator()(const geng::EmptyGeometry&) const
+{
+    return;
 }
 
 void UnitDeductor::operator()(const geng::LineString& line) const

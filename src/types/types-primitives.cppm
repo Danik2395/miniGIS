@@ -12,6 +12,7 @@ module;
 #include <array>
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <tuple>
 export module gengine.types.primitives;
 import gengine.compare.doubles;
@@ -34,7 +35,15 @@ struct [[nodiscard]] Vec2;
 
 struct [[nodiscard]] Matrix3;
 
-using Geometry = std::variant<geng::Point,
+enum class [[nodiscard]] EmptyGeometry : uint32_t
+{
+    Point = 1,
+    LineString,
+    Polygon,
+};
+
+using Geometry = std::variant<geng::EmptyGeometry,
+                              geng::Point,
                               geng::LineString,
                               geng::Polygon>; ///< WKT geometries supported by engine.
 } // namespace geng

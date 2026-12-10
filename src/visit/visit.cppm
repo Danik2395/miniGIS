@@ -20,13 +20,20 @@ concept ForEachPFunc = requires (Fn fn, PointT& p)
     { fn(p) } -> std::same_as<void>;
 };
 
+/*!
+    This is to set auto&& in operator(), thus deduct const qualifier.
+ */
 template<typename PassedGeometry, typename TargetGeometry>
 concept DecaysTo = std::same_as<std::remove_cvref_t<PassedGeometry>, TargetGeometry>;
 
 template<typename Fn>
 struct ForEachPVisiter
 {
-    Fn&& fn;
+    Fn&& fn; ///< fn already passes ForEachPFunc concept.
+
+    void operator()([[maybe_unused]] this auto&& self, [[maybe_unused]] geng::visit::DecaysTo<geng::EmptyGeometry> auto&& empty_geom){
+        return;
+    }
 
     void operator()(this auto&& self, geng::visit::DecaysTo<geng::Point> auto&& p)
     {
