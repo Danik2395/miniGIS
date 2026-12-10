@@ -4,9 +4,11 @@ module;
 #include <span>
 #include <vector>
 #include <array>
+#include <tuple>
 #include <ranges>
 #include <algorithm>
 #include <cstddef>
+#include <cmath>
 #include <stdexcept>
 #include <format>
 #include <type_traits>
@@ -98,10 +100,11 @@ private:
     {
         if (offset + sizeof(A) > geom_bytes.size())
         {
-            throw std::out_of_range(std::format("WKBReader: unexpected EOF of geometry byte string.\n\
-                                                          Offset on string: {}\n\
-                                                          Failed to read number of bytes past offset: {}\n",
-                                                          offset, sizeof(A)));
+            const auto bad_geom_error = std::format("WKBReader: unexpected EOF of geometry byte string.\
+                                                     \n Offset on string: {}\
+                                                     \n Failed to read number of bytes past offset: {}\
+                                                     \n", offset, sizeof(A));
+            throw std::out_of_range(bad_geom_error);
         }
 
         const auto num_bytes_range = geom_bytes.subspan(offset, sizeof(A));
@@ -138,14 +141,50 @@ private:
                 return read_polygon();
 
             default:
-                throw std::runtime_error("WKBReader: unsupported WKB geometry type.");
+                throw std::runtime_error(std::format("WKBReader: unsupported WKB geometry type: {}.", raw_type));
         }
     }
 
-    geng::Point read_point()
+    std::tuple<double, double> read_xy()
     {
         const auto x = read_num<double>();
         const auto y = read_num<double>();
+
+        return {x, y};
+    }
+
+    void throw_nan_coordinate_error(size_t start_offset, size_t end_offset)
+    {
+        throw std::runtime_error(
+                std::format("WKBReader: NaN coordinate in the middle of geometry in offset on string: [{}, {}].",
+                    start_offset, end_offset)
+                );
+    }
+
+    geng::Geometry read_point()
+    {
+        const auto [x, y] = read_xy();
+
+        if (std::isnan(x) && std::isnan(y))
+        {
+            return geng::EmptyGeometry::Point;
+        }
+        if (std::isnan(x) || std::isnan(y))
+        {
+            throw_nan_coordinate_error(offset - 2 * sizeof(double), offset);
+        }
+
+        return geng::Point(x, y);
+    }
+
+    geng::Point read_coordinate()
+    {
+        const auto [x, y] = read_xy();
+
+        if (std::isnan(x) || std::isnan(y))
+        {
+            throw_nan_coordinate_error(offset - 2 * sizeof(double), offset);
+        }
 
         return geng::Point(x, y);
     }
@@ -161,37 +200,69 @@ private:
         return geom_sequence;
     }
 
+    /*!
+        @return
+        Would be empty vector on 0 points in the coordinate sequence.
+     */
     std::vector<geng::Point> read_coordinate_sequence()
     {
         const auto number_of_points = read_num<uint32_t>();
 
-        auto point_sequence = read_geom_for_number_view(number_of_points, [this](){ return read_point(); });
+        auto coordinate_sequece = read_geom_for_number_view(number_of_points, [this](){ return read_coordinate(); });
 
-        return std::ranges::to<std::vector>(point_sequence);
+        return std::ranges::to<std::vector>(coordinate_sequece);
     }
 
-    geng::LineString read_line_string()
+    geng::Geometry read_line_string()
     {
         auto point_sequence = read_coordinate_sequence();
+
+        if (point_sequence.empty())
+        {
+            return geng::EmptyGeometry::LineString;
+        }
+
         return geng::LineString(std::move(point_sequence));
     }
 
-    geng::Polygon read_polygon()
+    geng::Geometry read_polygon()
     {
         const auto number_of_rings = read_num<uint32_t>();
+
+        if (number_of_rings == 0)
+        {
+            return geng::EmptyGeometry::Polygon;
+        }
+
         const auto number_of_inner_rings = number_of_rings - 1;
 
         auto inner_rings_view = read_geom_for_number_view(number_of_inner_rings, [this](){
-                auto point_sequence =  read_coordinate_sequence();
-                return geng::LinearRing(std::move(point_sequence));
+                auto inner_point_sequence = read_coordinate_sequence();
+
+                if (inner_point_sequence.empty())
+                {
+                throw std::runtime_error(
+                        std::format("WKBReader: no coordinates in inner ring of the polygon at offset on string: {}",
+                            offset - sizeof(uint32_t))
+                        );
+                }
+
+                return geng::LinearRing(std::move(inner_point_sequence));
                 });
 
-        auto outer_ring_point_sequence = read_coordinate_sequence();
-        auto outer_ring = geng::LinearRing(std::move(outer_ring_point_sequence));
+
+        auto outer_ring_coordinate_sequence = read_coordinate_sequence();
+
+        if (outer_ring_coordinate_sequence.empty())
+        {
+            return geng::EmptyGeometry::Polygon;
+        }
+
+        auto outer_ring = geng::LinearRing(std::move(outer_ring_coordinate_sequence));
 
         auto vector_inner_rings = std::ranges::to<std::vector>(inner_rings_view);
 
-        return {std::move(outer_ring), std::move(vector_inner_rings)};
+        return geng::Polygon{std::move(outer_ring), std::move(vector_inner_rings)};
     }
 };
 
