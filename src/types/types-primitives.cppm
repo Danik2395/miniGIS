@@ -22,6 +22,8 @@ struct [[nodiscard]] Point;
 
 struct [[nodiscard]] Segment;
 
+struct [[nodiscard]] CoordinateSequence;
+
 struct [[nodiscard]] LineString;
 
 struct [[nodiscard]] LinearRing;
@@ -85,20 +87,13 @@ struct Segment
     }
 };
 
-struct LineString
+struct CoordinateSequence
 {
     std::vector<geng::Point> points;
 
-    [[nodiscard]]
-    bool operator==(const LineString& other_line) const noexcept
-    {
-        return points == other_line.points;
-    }
-};
-
-struct LinearRing
-{
-    std::vector<geng::Point> points;
+    CoordinateSequence() = default;
+    CoordinateSequence(std::initializer_list<geng::Point> point_sequence) : points{point_sequence} {}
+    explicit CoordinateSequence(std::vector<geng::Point> points) : points(std::move(points)) {}
 
     [[nodiscard]] constexpr size_t size() const noexcept { return points.size(); }
     [[nodiscard]] constexpr bool empty() const noexcept { return points.empty(); }
@@ -107,6 +102,22 @@ struct LinearRing
     [[nodiscard]] constexpr auto end(this auto&& self) noexcept { return self.points.end(); }
 
     constexpr auto& operator[](this auto&& self, size_t i) { return self.points[i]; }
+};
+
+struct LineString : CoordinateSequence
+{
+    using CoordinateSequence::CoordinateSequence;
+
+    [[nodiscard]]
+    bool operator==(const LineString& other_string) const noexcept
+    {
+        return points == other_string.points;
+    }
+};
+
+struct LinearRing : CoordinateSequence
+{
+    using CoordinateSequence::CoordinateSequence;
 
     [[nodiscard]]
     bool operator==(const LinearRing& other_ring) const noexcept
