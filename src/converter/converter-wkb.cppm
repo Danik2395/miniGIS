@@ -15,7 +15,7 @@ module;
 export module gengine.converter:wkb;
 import gengine.types.primitives;
 
-export namespace geng::convert
+export namespace geng::converter
 {
 /*!
     @brief
@@ -40,12 +40,12 @@ geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom);
 
 // [[nodiscard]]
 // std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom);
-} // namespace geng::convert
+} // namespace geng::converter
 
 
 
 /// @cond
-namespace geng::convert
+namespace geng::converter
 {
 enum class WKBType : uint32_t
 {
@@ -124,10 +124,10 @@ private:
 
     geng::Geometry read_geometry()
     {
-        using enum geng::convert::WKBType;
+        using enum geng::converter::WKBType;
 
         const auto raw_type = read_num<uint32_t>();
-        const auto wkb_geom_type = static_cast<geng::convert::WKBType>(raw_type);
+        const auto wkb_geom_type = static_cast<geng::converter::WKBType>(raw_type);
 
         switch (wkb_geom_type)
         {
@@ -267,7 +267,7 @@ private:
 
 geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom)
 {
-    auto wkb_reader = geng::convert::WKBReader(wkb_geom);
+    auto wkb_reader = geng::converter::WKBReader(wkb_geom);
 
     return wkb_reader.read();
 }
@@ -276,5 +276,5 @@ geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom)
 // {
 //
 // }
-} // namespace geng::convert
+} // namespace geng::converter
 /// @endcond
