@@ -234,6 +234,15 @@ private:
             return geng::EmptyGeometry::Polygon;
         }
 
+        auto outer_ring_coordinate_sequence = read_coordinate_sequence();
+
+        if (outer_ring_coordinate_sequence.empty())
+        {
+            return geng::EmptyGeometry::Polygon;
+        }
+
+        auto outer_ring = geng::LinearRing(std::move(outer_ring_coordinate_sequence));
+
         const auto number_of_inner_rings = number_of_rings - 1;
 
         auto inner_rings_view = read_geom_for_number_view(number_of_inner_rings, [this](){
@@ -249,16 +258,6 @@ private:
 
                 return geng::LinearRing(std::move(inner_point_sequence));
                 });
-
-
-        auto outer_ring_coordinate_sequence = read_coordinate_sequence();
-
-        if (outer_ring_coordinate_sequence.empty())
-        {
-            return geng::EmptyGeometry::Polygon;
-        }
-
-        auto outer_ring = geng::LinearRing(std::move(outer_ring_coordinate_sequence));
 
         auto vector_inner_rings = std::ranges::to<std::vector>(inner_rings_view);
 
