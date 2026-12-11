@@ -30,6 +30,7 @@ if(BUILD_TESTS)
         src/test/camera/test-camera.cppm
         src/test/visit/test-visit.cppm
         src/test/input/test-input.cppm
+        src/test/converter/test-converter_wkbtogeometry.cppm
     )
 
     target_precompile_headers(miniGIS_tests PRIVATE
