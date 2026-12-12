@@ -22,12 +22,26 @@ export namespace geng::converter
     Reads WKB geometry byte string and translates it into Geometry.
 
     @throws std::out_of_range
-    Byte string ends before specified id header number of components have been parsed.<br>
-    Message contains offset on the string and failed to read number of bytes of component.
+    Byte string ends before specified in header number of components have been parsed.<br>
+    Contains offset in bytes on the string and failed to read number of bytes of component.
 
     @throws std::runtime_error
     Unsupported endian type (other than 1 or 0).<br>
-    Unsupported by engine WKB geometry type.
+
+    @throws std::runtime_error
+     Unsupported by engine WKB geometry type.<br>
+     Contains type in the error message.
+
+    @throws std::runtime_error
+    Nan coordinate in the middle of geometry that is not @ref geng::EmptyGeometry.<br>
+    Contains offset range in bytes in string `[offset1, offset2]` where Nan is located.
+
+    @throws std::runtime_error
+    Outer ring of the polygon is empty when number of rings is specified (non empty polygon).<br>
+
+    @throws std::runtime_error
+    Inner ring of the polygon is empty.<br>
+    Contains offset in bytes to the inner ring starting from `number_points`.
 
     @see
     OGC 06-103r4, OpenGIS® Implementation Standard for Geographic information -
