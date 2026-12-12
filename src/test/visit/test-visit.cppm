@@ -4,6 +4,16 @@ export module geotest:visit;
 import gengine.types.primitives;
 import gengine.visit;
 
+TEST(visit_Visit, EmptyGeometry)
+{
+    geng::Geometry geom = geng::EmptyGeometry::Point;
+    const auto expected_after_transform_p = geng::EmptyGeometry::Point;
+
+    geng::visit::for_each_point(geom, [](auto& point){ point.x *= 2; point.y *= 2; });
+
+    EXPECT_EQ(std::get<geng::EmptyGeometry>(geom), expected_after_transform_p);
+}
+
 TEST(visit_Visit, TransformPoint)
 {
     geng::Geometry geom = geng::Point(3.0, 3.8);
