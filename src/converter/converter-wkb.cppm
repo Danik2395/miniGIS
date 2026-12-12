@@ -238,7 +238,7 @@ private:
 
         if (outer_ring_coordinate_sequence.empty())
         {
-            return geng::EmptyGeometry::Polygon;
+            throw std::runtime_error("WKBReader: no coordinates in outer ring of the polygon but polygon is not specified as empty.");
         }
 
         auto outer_ring = geng::LinearRing(std::move(outer_ring_coordinate_sequence));
