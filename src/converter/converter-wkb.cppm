@@ -251,7 +251,7 @@ private:
                 if (inner_point_sequence.empty())
                 {
                 throw std::runtime_error(
-                        std::format("WKBReader: no coordinates in inner ring of the polygon at offset on string: {}",
+                        std::format("WKBReader: no coordinates in inner ring of the polygon at offset to ring: {}",
                             offset - sizeof(uint32_t))
                         );
                 }
