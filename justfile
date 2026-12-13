@@ -8,7 +8,7 @@ default:
 list: default
 
 clean:
-    @rm -rf {{BUILD_DIR}} .cache Testing
+    @rm -rf {{BUILD_DIR}} .cache
 
 _debug preset target="all":
     @mkdir -p {{BUILD_DIR}}/{{preset}}
