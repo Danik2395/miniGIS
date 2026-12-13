@@ -6,7 +6,6 @@ module;
 #include <cstddef>
 #include <stdexcept>
 #include <gtest/gtest.h>
-#include <gmock/gmock.h>
 export module geotest:converter_wkbtogeometry;
 import :table;
 import :throwing;
