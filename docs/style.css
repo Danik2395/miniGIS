@@ -1,0 +1,111 @@
+/* Palette from llvm-cov's generated report (build/coverage/style.css, dark part), on top of HTML_COLORSTYLE = DARK. */
+:root {
+    color-scheme: dark;
+
+    --page-background-color: #222;
+    --page-foreground-color: whitesmoke;
+    --page-link-color: #39f;
+    --page-visited-link-color: #39f;
+    --page-external-link-color: #39f;
+
+    --header-background-color: #1b1b1b;
+    --header-separator-color: #8888;
+    --title-background-color: #1b1b1b;
+    --title-separator-color: #8888;
+
+    --toc-background-color: #1b1b1b;
+    --toc-border-color: #8888;
+    --toc-header-color: whitesmoke;
+
+    --nav-background-color: #1b1b1b;
+    --nav-border-color: #8888;
+    --nav-foreground-color: whitesmoke;
+    --nav-menu-background-color: #1b1b1b;
+    --nav-menu-foreground-color: whitesmoke;
+    --nav-menu-active-bg: #111;
+    --nav-menu-active-color: whitesmoke;
+    --nav-breadcrumb-color: #aaa;
+    --nav-breadcrumb-active-bg: #1b1b1b;
+    --nav-arrow-color: #8888;
+    --nav-arrow-selected-color: #39f;
+
+    --fragment-background-color: #1b1b1b;
+    --fragment-border-color: #8888;
+    --fragment-foreground-color: whitesmoke;
+    --fragment-lineno-background-color: #111;
+    --fragment-lineno-foreground-color: #8888;
+    --fragment-lineno-border-color: #8888;
+
+    --memdef-border-color: #8888;
+    --memdef-title-background-color: #1b1b1b;
+    --memdef-proto-background-color: #1b1b1b;
+    --memdef-proto-text-color: whitesmoke;
+    --memdecl-background-color: #222;
+    --memdecl-border-color: #8888;
+
+    --table-header-background-color: #1b1b1b;
+    --table-header-foreground-color: whitesmoke;
+    --table-cell-border-color: #8888;
+
+    --index-even-item-bg-color: #222;
+    --index-odd-item-bg-color: #1b1b1b;
+    --index-header-color: whitesmoke;
+    --index-separator-color: #8888;
+
+    --blockquote-background-color: #1b1b1b;
+    --blockquote-border-color: #8888;
+    --note-color-bg: #1b1b1b;
+    --warning-color-bg: #1b1b1b;
+    --todo-color-bg: #1b1b1b;
+
+    --group-header-color: whitesmoke;
+    --group-header-separator-color: #8888;
+
+    --label-background-color: #068;
+    --label-foreground-color: whitesmoke;
+
+    --search-background-color: #1b1b1b;
+    --search-results-background-color: #1b1b1b;
+    --search-results-border-color: #8888;
+    --search-box-border-color: #8888;
+
+    --scrollbar-background-color: #222;
+    --scrollbar-thumb-color: #555;
+}
+
+body {
+    font-family: -apple-system, sans-serif;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 2px 8px;
+}
+
+tr:hover {
+    background-color: #111;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Inline code: the theme paints span.tt with --fragment-background-color, which sits darker than the page and reads as plain text. */
+span.tt, code {
+    background-color: #8884;
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 .3em;
+}
+
+.label span.tt {
+    background: none;
+    padding: 0;
+}
