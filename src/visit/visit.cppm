@@ -31,7 +31,7 @@ struct ForEachPVisiter
 {
     Fn&& fn; ///< fn already passes ForEachPFunc concept.
 
-    void operator()([[maybe_unused]] this auto&& self, [[maybe_unused]] geng::visit::DecaysTo<geng::EmptyGeometry> auto&& empty_geom){
+    void operator()(this auto&&, geng::visit::DecaysTo<geng::EmptyGeometry> auto&&){
         return;
     }
 
