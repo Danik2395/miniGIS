@@ -7,11 +7,13 @@ module;
 #include <tuple>
 #include <ranges>
 #include <algorithm>
+#include <cassert>
 #include <cstddef>
 #include <cmath>
 #include <stdexcept>
 #include <format>
 #include <type_traits>
+#include <limits>
 export module gengine.converter:wkb;
 import gengine.types.primitives;
 
@@ -52,8 +54,8 @@ export namespace geng::converter
 [[nodiscard]]
 geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom);
 
-// [[nodiscard]]
-// std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom);
+[[nodiscard]]
+std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom);
 } // namespace geng::converter
 
 
@@ -286,9 +288,113 @@ geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom)
     return wkb_reader.read();
 }
 
-// std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom)
-// {
-//
-// }
+struct GeomToWKBVisiter
+{
+    std::vector<std::byte> operator()(geng::EmptyGeometry empty_geom) &&
+    {
+        // п.108
+        write_header(static_cast<geng::converter::WKBType>(empty_geom));
+        write_empty(empty_geom);
+        return std::move(geom_bytes);
+    }
+
+    void write_empty(geng::EmptyGeometry empty_geom)
+    {
+        using E = geng::EmptyGeometry;
+        constexpr double double_nan = std::numeric_limits<double>::quiet_NaN();
+
+        switch (empty_geom)
+        {
+        case E::Point:
+            write_num(double_nan);
+            write_num(double_nan);
+            break;
+
+        case E::LineString:
+        case E::Polygon:
+            write_num(uint32_t(0));
+            break;
+        }
+    }
+
+    std::vector<std::byte> operator()(geng::Point p) &&
+    {
+        write_header(geng::converter::WKBType::Point);
+        write_coordinate(p);
+        return std::move(geom_bytes);
+    }
+
+    std::vector<std::byte> operator()(const geng::LineString& line) &&
+    {
+        assert(!line.points.empty() && "WKBVisiter: not a real empty geometry.");
+
+        write_header(geng::converter::WKBType::LineString);
+        write_coordinate_sequence(line.points);
+        return std::move(geom_bytes);
+    }
+
+    std::vector<std::byte> operator()(const geng::Polygon& poly) &&
+    {
+        assert(!poly.outer.empty() && "WKBVisiter: not a real empty geometry.");
+
+        write_header(geng::converter::WKBType::Polygon);
+
+        const auto rings_count = uint32_t(poly.inner.size() + 1);
+
+        write_num(rings_count);
+
+        write_coordinate_sequence(poly.outer.points);
+
+        std::ranges::for_each(poly.inner, [this](const auto& ring){
+                write_coordinate_sequence(ring.points);
+                });
+
+        return std::move(geom_bytes);
+    }
+
+private:
+    std::vector<std::byte> geom_bytes;
+
+    void write_header(geng::converter::WKBType wkb_type)
+    {
+        const auto native_endiannes = uint8_t(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__);
+
+        write_num(native_endiannes);
+        write_num(static_cast<uint32_t>(wkb_type));
+    }
+
+    template<typename A>
+        requires std::is_arithmetic_v<A>
+    void write_num(A num)
+    {
+        const auto bytes = std::bit_cast<std::array<std::byte, sizeof(A)>>(num);
+
+        geom_bytes.append_range(bytes);
+    }
+
+    void write_coordinate(geng::Point p)
+    {
+        assert(std::isfinite(p.x) && std::isfinite(p.y) && "WKBVisiter: coordinate must be finite.");
+
+        write_num(p.x);
+        write_num(p.y);
+    }
+
+    void write_coordinate_sequence(const std::vector<geng::Point>& coordinate_sequence)
+    {
+        const auto sequece_size = uint32_t(coordinate_sequence.size());
+
+        write_num(sequece_size);
+
+        std::ranges::for_each(coordinate_sequence, [this](auto p){
+                write_coordinate(p);
+                });
+    }
+};
+
+std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom)
+{
+    return std::visit(geng::converter::GeomToWKBVisiter{}, geom);
+}
 } // namespace geng::converter
 /// @endcond
