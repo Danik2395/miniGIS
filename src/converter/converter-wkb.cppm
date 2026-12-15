@@ -28,22 +28,14 @@ export namespace geng::converter
     Contains offset in bytes on the string and failed to read number of bytes of component.
 
     @throws std::runtime_error
-    Unsupported endian type (other than 1 or 0).<br>
-
-    @throws std::runtime_error
-     Unsupported by engine WKB geometry type.<br>
-     Contains type in the error message.
-
-    @throws std::runtime_error
-    Nan coordinate in the middle of geometry that is not @ref geng::EmptyGeometry.<br>
-    Contains offset range in bytes in string `[offset1, offset2]` where Nan is located.
-
-    @throws std::runtime_error
-    Outer ring of the polygon is empty when number of rings is specified (non empty polygon).<br>
-
-    @throws std::runtime_error
-    Inner ring of the polygon is empty.<br>
-    Contains offset in bytes to the inner ring starting from `number_points`.
+    - Unsupported endian type (other than 1 or 0).<br>
+    - Unsupported by engine WKB geometry type.<br>
+      Contains type in the error message.
+    - Nan coordinate in the middle of geometry that is not @ref geng::EmptyGeometry.<br>
+      Contains offset range in bytes in string `[offset1, offset2]` where Nan is located.
+    - Outer ring of the polygon is empty when number of rings is specified (non empty polygon).<br>
+    - Inner ring of the polygon is empty.<br>
+      Contains offset in bytes to the inner ring starting from `number_points`.
 
     @see
     OGC 06-103r4, OpenGIS® Implementation Standard for Geographic information -
@@ -54,6 +46,21 @@ export namespace geng::converter
 [[nodiscard]]
 geng::Geometry wkb_to_geom(std::span<const std::byte> wkb_geom);
 
+/*!
+    @brief
+    Translates Geometry into WKB byte string.
+
+    @pre
+    Geometry must be valid and non empty if it is not type of geng::EmptyGeometry.<br>
+    Function does not check this in release build. Enforced only in debug.
+
+    @note
+    Always writes native endiannes in the WKB endiannes flag.
+
+    @see geng::converter::wkb_to_geom
+    OGC reference.
+
+ */
 [[nodiscard]]
 std::vector<std::byte> geom_to_wkb(const geng::Geometry& geom);
 } // namespace geng::converter
