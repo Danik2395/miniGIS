@@ -32,6 +32,7 @@ if(BUILD_TESTS)
         src/test/visit/test-visit.cppm
         src/test/input/test-input.cppm
         src/test/converter/test-converter_wkbtogeometry.cppm
+        src/test/converter/test-converter_geometrytowkb.cppm
     )
 
     target_precompile_headers(miniGIS_tests PRIVATE
